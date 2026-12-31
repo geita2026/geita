@@ -38,6 +38,7 @@
                 @elseif (!$draft && $companies->isEmpty())
                     <p class="service-booking-note">No eligible companies are registered for this exhibition.</p>
                 @else
+                    @can('book-services')
                     <form id="service-booking-form" action="{{ route('book-services.store') }}" method="POST">
                         @csrf
                         <input type="hidden" name="exhibition_year" value="{{ $event->event_id }}">
@@ -100,6 +101,7 @@
 
                         <button type="submit" class="btn btn-primary">Add to booking</button>
                     </form>
+                    @endcan
                 @endif
             </section>
 
@@ -116,7 +118,7 @@
                                     <th scope="col">Service</th>
                                     <th scope="col">Qty</th>
                                     <th scope="col">Subtotal</th>
-                                    @can('CANCEL_SERVICE_BOOKING')
+                                    @can('cancel-service-booking')
                                         <th scope="col"><span class="sr-only">Actions</span></th>
                                     @endcan
                                 </tr>
@@ -130,7 +132,7 @@
                                         </td>
                                         <td>{{ $line->service_quantity }}</td>
                                         <td>{{ $line->type_of_currency }} {{ number_format($line->serviceCost * $line->service_quantity, 2) }}</td>
-                                        @can('CANCEL_SERVICE_BOOKING')
+                                        @can('cancel-service-booking')
                                             <td>
                                                 <form action="{{ route('book-services.destroy', ['book_service' => $line->service_charge_id]) }}" method="POST">
                                                     @csrf
@@ -148,23 +150,24 @@
                     @foreach ($pendingServices->groupBy('type_of_currency') as $currency => $lines)
                         @php
                             $subtotal = $lines->sum(fn ($line) => $line->serviceCost * $line->service_quantity);
-                            $vat = $subtotal * 0.18;
+                            $vat = \App\Models\setting\DefaultSettings::vatAmount($subtotal, \App\Models\setting\DefaultSettings::vatEnabled());
                         @endphp
                         <dl class="service-booking-totals">
                             <div><dt>Subtotal</dt><dd>{{ $currency }} {{ number_format($subtotal, 2) }}</dd></div>
-                            <div><dt>VAT (18%)</dt><dd>{{ $currency }} {{ number_format($vat, 2) }}</dd></div>
+                            @if ($vat > 0)
+                                <div><dt>VAT (18%)</dt><dd>{{ $currency }} {{ number_format($vat, 2) }}</dd></div>
+                            @endif
                             <div class="service-booking-total"><dt>Total</dt><dd>{{ $currency }} {{ number_format($subtotal + $vat, 2) }}</dd></div>
                         </dl>
                     @endforeach
 
-                    @can('MANAGE_INVOICES')
+                    @can('create-invoice')
                         <form action="{{ route('adviceNotes.store') }}" method="POST">
                             @csrf
                             <input type="hidden" name="company_id" value="{{ $draft->company_id }}">
                             <input type="hidden" name="exhibition_year" value="{{ $draft->exhibition_year }}">
                             <input type="hidden" name="event" value="{{ $draft->service_event }}">
                             <input type="hidden" name="advice_note" value="advice_note">
-                            <input type="hidden" name="vat" value="1">
                             <button type="submit" class="btn btn-primary">Confirm booking</button>
                         </form>
                     @endcan

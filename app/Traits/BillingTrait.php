@@ -7,6 +7,7 @@ use App\Models\Collections\Bill;
 use App\Models\Collections\PaymentDetails;
 use App\Models\Logs\ApiLogs;
 use App\Traits\IntergrationTraits;
+use App\Models\setting\DefaultSettings;
 
 trait BillingTrait
 {
@@ -24,10 +25,8 @@ trait BillingTrait
             $currency='Null';
             $total_amount=0;
             foreach ($particulars as $item) { $total_amount=round($total_amount+($item->cost_for_one_particular*$item->particular_quantity),2); $currency=$item->type_of_currency; }
-            $vat=0; // default vat is zero.  
-            if ($total_amount>0) {
-                if($item->contain_vat>0){ $vat=round($total_amount*0.18,2); $total_amount=round($total_amount+$vat,2); } // VAT + AMOUNT
-            }
+            $vat = DefaultSettings::vatAmount($total_amount, ($item->vat ?? 0) > 0);
+            $total_amount = round($total_amount + $vat, 2);
             advice_notes::find($id)->update([ 'total_amount'=>$total_amount,'balance'=>$total_amount,'currency'=>$currency,'total_vat_amount'=>$vat ]); // adding bills details to invoice
         }
         #---- END IN FAIR BILL CREATION ---#
@@ -43,7 +42,7 @@ trait BillingTrait
         ->where('advice_note_status','!=','CENCELED')
         ->where('particulars.advice_note_id',$id)
         ->get([ 'particulars.advice_note_id','gfs_code','particular_quantity','cost_for_one_particular', 'currency',
-        'event_name','advice_note_deadline','sp_customer_no','contain_vat','payment_mode' ]);
+        'event_name','advice_note_deadline','sp_customer_no','advice_notes.vat','payment_mode' ]);
 
         foreach ($particulars as $value)
          {
@@ -52,7 +51,7 @@ trait BillingTrait
           $amount=round($value->particular_quantity*$value->cost_for_one_particular,2);
           $items[]=['item_code'=>$value->gfs_code,'amount'=>round($amount,2)]; // ITEMS
 
-           $vat=$value->contain_vat; // get VAT status
+           $vat = (int) ($value->vat > 0); // get VAT status
 
             $sp_customer_no=$value->sp_customer_no;
             $advice_note_deadline=date('d-m-Y',strtotime($value->advice_note_deadline));

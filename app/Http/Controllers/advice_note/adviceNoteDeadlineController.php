@@ -23,8 +23,8 @@ class adviceNoteDeadlineController extends Controller
      */
     public function store(Request $request)
     {
-        if ($request->user()->cannot('CREATE_ADVICE_NOTE_DEADLINE', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('CREATE_ADVICE_NOTE_DEADLINE'));
+        if ($request->user()->cannot('create-advice-note-deadline', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('create-advice-note-deadline'));
         }
         //
         $today = date('Y-m-d');
@@ -57,8 +57,8 @@ class adviceNoteDeadlineController extends Controller
     public function update(Request $request, $id)
     {
         try {
-            if ($request->user()->cannot('EXTEND_DEADLINE', Role::class)) {
-                return back()->with('fail', $this->permissionDeniedMessage('EXTEND_DEADLINE'));
+            if ($request->user()->cannot('extend-deadline', Role::class)) {
+                return back()->with('fail', $this->permissionDeniedMessage('extend-deadline'));
             }
             $request->validate([
                 'reasons' => 'required',

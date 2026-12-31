@@ -22,7 +22,7 @@
 
     <!-- Content area -->
     <div class="content">
-        @if ($adviceNotes->first()->isApproved())
+        @if ($adviceNotes->first()->isApproved() && Auth::user()->can('download-invoice'))
             <div class="advice-note-download hidden-print">
                 <a class="btn btn-primary" href="{{ route('download_invoice', ['id' => $adviceNotes->first()->advice_note_id]) }}">
                     <i class="icon-download position-left" aria-hidden="true"></i> Download Advice Note
@@ -54,12 +54,12 @@
                         $needsControlNumber = !$canceled && blank($item->control_number);
                         $waitingForBilling = $needsControlNumber && filled($item->sp_invoice_no);
                         $canRequestControl = $needsControlNumber && !$waitingForBilling
-                            && $user->can('REQUEST_ADVICE_NOTE', $role);
+                            && $user->can('request-control-number', $role);
                         $canPreviewForm = $user->account_type == 1 && filled($exhibitor?->participationCommitimentFile);
-                        $canApplyDiscount = !$canceled && blank($item->sp_invoice_no) && $user->can('APPLY_DISCOUNT', $role);
+                        $canApplyDiscount = !$canceled && blank($item->sp_invoice_no) && $user->can('apply-discount', $role);
                         $canExtendDeadline = !$canceled && filled($item->control_number) && $item->advice_note_deadline
-                            && strtotime($item->advice_note_deadline) < strtotime('today') && $user->can('EXTEND_DEADLINE', $role);
-                        $canCancel = $item->isCancelable() && $user->can('CANCEL_INVOICES', $role);
+                            && strtotime($item->advice_note_deadline) < strtotime('today') && $user->can('extend-deadline', $role);
+                        $canCancel = $item->isCancelable() && $user->can('cancel-invoice', $role);
                     @endphp
 
                     @if ($needsControlNumber)

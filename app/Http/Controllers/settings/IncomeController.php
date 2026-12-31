@@ -17,8 +17,8 @@ class IncomeController extends Controller
 
     public function index(Request $request)
     {
-        if ($request->user()->cannot('VIEW_INCOME_LIST_SUBMENU')) {
-            return back()->with('fail', $this->permissionDeniedMessage('VIEW_INCOME_LIST_SUBMENU'));
+        if ($request->user()->cannot('view-income-list-submenu')) {
+            return back()->with('fail', $this->permissionDeniedMessage('view-income-list-submenu'));
         }
 
         $incomes = Income::orderBy('gfs_code')->get();
@@ -28,8 +28,8 @@ class IncomeController extends Controller
 
     public function store(Request $request)
     {
-        if ($request->user()->cannot('CREATE_INCOME_LIST')) {
-            return back()->with('fail', $this->permissionDeniedMessage('CREATE_INCOME_LIST'));
+        if ($request->user()->cannot('create-income-list')) {
+            return back()->with('fail', $this->permissionDeniedMessage('create-income-list'));
         }
 
         $data = $request->validateWithBag('newGfsCode', [
@@ -46,8 +46,8 @@ class IncomeController extends Controller
 
     public function update(Request $request, string $id)
     {
-        if ($request->user()->cannot('UPDATE_INCOME_LIST')) {
-            return back()->with('fail', $this->permissionDeniedMessage('UPDATE_INCOME_LIST'));
+        if ($request->user()->cannot('update-income-list')) {
+            return back()->with('fail', $this->permissionDeniedMessage('update-income-list'));
         }
 
         $income = Income::findOrFail($id);
@@ -68,8 +68,8 @@ class IncomeController extends Controller
 
     public function destroy(Request $request, string $id)
     {
-        if ($request->user()->cannot('DELETE_INCOME_LIST')) {
-            return back()->with('fail', $this->permissionDeniedMessage('DELETE_INCOME_LIST'));
+        if ($request->user()->cannot('delete-income-list')) {
+            return back()->with('fail', $this->permissionDeniedMessage('delete-income-list'));
         }
 
         $income = Income::findOrFail($id);

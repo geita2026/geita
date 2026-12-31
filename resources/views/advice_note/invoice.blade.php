@@ -7,7 +7,7 @@
 @php
     $emblem = 'data:image/png;base64,' . base64_encode(file_get_contents(public_path('images/nembo.png')));
     $subtotal = $particulars->sum(fn ($line) => $line->particular_quantity * $line->cost_for_one_particular);
-    $vat = $item->vat ? round($subtotal * 0.18, 2) : 0;
+    $vat = $item->total_vat_amount ?? \App\Models\setting\DefaultSettings::vatAmount($subtotal, $item->vat > 0);
     $invoiceTotal = (float) ($item->total_amount ?? ($subtotal + $vat));
     $paid = (float) $item->amount_paid;
     $status = $item->advice_note_status === 'CANCELED' ? 'Canceled'

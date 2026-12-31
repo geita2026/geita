@@ -24,8 +24,8 @@ class pavilionController extends Controller
 
     public function index(Request $request)
     {
-        if ($request->user()->cannot('MANAGE_SPACES', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('MANAGE_SPACES'));
+        if ($request->user()->cannot('view-pavilion-submenu', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('view-pavilion-submenu'));
         }
 
         $pavilions = pavilions::orderBy('pavilions.pavilionName')
@@ -57,8 +57,8 @@ class pavilionController extends Controller
     {
         $search = $request->get('q');
 
-        if ($request->user()->cannot('MANAGE_SPACES', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('MANAGE_SPACES'));
+        if ($request->user()->cannot('create-pavilion', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('create-pavilion'));
         }
 
         $categories = space_categories::orderBy('category_name', 'ASC')
@@ -99,8 +99,8 @@ class pavilionController extends Controller
     public function store(Request $request)
     {
         try {
-            if ($request->user()->cannot('MANAGE_SPACES', Role::class)) {
-                return back()->with('fail', $this->permissionDeniedMessage('MANAGE_SPACES'));
+            if ($request->user()->cannot('create-pavilion', Role::class)) {
+                return back()->with('fail', $this->permissionDeniedMessage('create-pavilion'));
             }
 
             $this->normalizePavilionNumbers($request);
@@ -169,8 +169,8 @@ class pavilionController extends Controller
 
     public function show(Request $request, $id)
     {
-        if ($request->user()->cannot('MANAGE_SPACES', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('MANAGE_SPACES'));
+        if ($request->user()->cannot('view-pavilion-submenu', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('view-pavilion-submenu'));
         }
 
         session(['event_id' => $id]);
@@ -205,8 +205,8 @@ class pavilionController extends Controller
 
     public function edit(Request $request, $id)
     {
-        if ($request->user()->cannot('MANAGE_SPACES', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('MANAGE_SPACES'));
+        if ($request->user()->cannot('update-pavilion', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('update-pavilion'));
         }
 
         $pavilions = pavilions::leftJoin('space_categories', 'pavilions.pavilionCategory', '=', 'space_categories.category_id')
@@ -238,8 +238,8 @@ class pavilionController extends Controller
     public function update(Request $request, $id)
     {
         try {
-            if ($request->user()->cannot('MANAGE_SPACES', Role::class)) {
-                return back()->with('fail', $this->permissionDeniedMessage('MANAGE_SPACES'));
+            if ($request->user()->cannot('update-pavilion', Role::class)) {
+                return back()->with('fail', $this->permissionDeniedMessage('update-pavilion'));
             }
 
             $this->normalizePavilionNumbers($request);
@@ -307,8 +307,8 @@ class pavilionController extends Controller
     public function destroy(Request $request, $id)
     {
         try {
-            if ($request->user()->cannot('DELETE_PAVILION', Role::class)) {
-                return back()->with('fail', $this->permissionDeniedMessage('DELETE_PAVILION'));
+            if ($request->user()->cannot('delete-pavilion', Role::class)) {
+                return back()->with('fail', $this->permissionDeniedMessage('delete-pavilion'));
             }
 
             $pavilion = pavilions::find($id);

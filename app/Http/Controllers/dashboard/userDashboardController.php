@@ -67,12 +67,12 @@ class userDashboardController extends Controller
             $request->session()->put('liveEvent', $event->event_id);
 
             $isStaff = (int) $user->account_type === 1;
-            $canViewInvoices = $user->can('MANAGE_INVOICES', Role::class);
+            $canViewInvoices = $user->can('view-invoice-submenu', Role::class);
             $canViewCollections = $canViewInvoices
-                || ($isStaff && $user->can('VIEW_COLLECTION_REPORTS'));
+                || ($isStaff && $user->can('view-collection-reports'));
             $canViewBookings = !$isStaff
-                || $user->can('VIEW_PENDING_BOOKING', Role::class)
-                || $user->can('VIEW_SAMMARY_REPORT');
+                || $user->can('view-pending-booking', Role::class)
+                || $user->can('view-summary-report');
             $bookingOpen = $this->checkApplicationStatus();
 
             $invoices = advice_notes::query()
@@ -123,7 +123,7 @@ class userDashboardController extends Controller
             }
 
             $exhibitionStats = [];
-            if ($isStaff && $user->can('VIEW_SAMMARY_REPORT')) {
+            if ($isStaff && $user->can('view-summary-report')) {
                 $exhibitionStats = [
                     ['Exhibitors this event', exhibitors::where('exhibitor_event', $event->event_id)->count(), 'discover_exhibitor.index'],
                     ['Exhibitors across events', exhibitors::count(), 'exhibitors.index'],
@@ -135,7 +135,7 @@ class userDashboardController extends Controller
             }
 
             $participation = collect();
-            if ($isStaff && $user->can('VIEW_PARTICIPATION_REPORTS')) {
+            if ($isStaff && $user->can('view-participation-reports')) {
                 $recentEvents = events::orderByDesc('event_start_date')->orderBy('event_id')->limit(6)
                     ->get(['event_id', 'event_name']);
                 $exhibitorCounts = exhibitors::whereIn('exhibitor_event', $recentEvents->pluck('event_id'))

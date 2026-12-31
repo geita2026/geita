@@ -62,6 +62,7 @@ class SearchController extends Controller
 
     public function searchInvoices(Request $request)
     {
+        $this->authorize('view-invoice');
         $search = $request->get('q');
         if (Auth::user()->account_type == 1) {
             $data = advice_notes::orderBy('advice_note_created_at', 'DESC')

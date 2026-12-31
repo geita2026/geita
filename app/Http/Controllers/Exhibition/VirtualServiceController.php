@@ -22,8 +22,8 @@ class VirtualServiceController extends Controller
     public function index(Request $request)
     {
         try {
-            if ($request->user()->cannot('VIEW_VIRTUAL_SERVICES', Role::class)) {
-                return back()->with('fail', $this->permissionDeniedMessage('VIEW_VIRTUAL_SERVICES'));
+            if ($request->user()->cannot('view-virtual-services', Role::class)) {
+                return back()->with('fail', $this->permissionDeniedMessage('view-virtual-services'));
             }
             $virtual_pavilions = VirtualService::get();
             return view('Exhibition.VirtualPavilions', compact('virtual_pavilions'));
@@ -40,8 +40,8 @@ class VirtualServiceController extends Controller
     public function create(Request $request)
     {
         try {
-            if ($request->user()->cannot('CREATE_VIRTUAL_SERVICES', Role::class)) {
-                return back()->with('fail', $this->permissionDeniedMessage('CREATE_VIRTUAL_SERVICES'));
+            if ($request->user()->cannot('create-virtual-services', Role::class)) {
+                return back()->with('fail', $this->permissionDeniedMessage('create-virtual-services'));
             }
             //
 
@@ -64,8 +64,8 @@ class VirtualServiceController extends Controller
      */
     public function store(Request $request)
     {
-        if ($request->user()->cannot('CREATE_VIRTUAL_SERVICES', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('CREATE_VIRTUAL_SERVICES'));
+        if ($request->user()->cannot('create-virtual-services', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('create-virtual-services'));
         }
         $id = session('participation_id');
         $request->validate([
@@ -103,8 +103,8 @@ class VirtualServiceController extends Controller
     public function show(Request $request, $id)
     {
         try {
-            if ($request->user()->cannot('VIEW_VIRTUAL_SERVICES', Role::class)) {
-                return back()->with('fail', $this->permissionDeniedMessage('VIEW_VIRTUAL_SERVICES'));
+            if ($request->user()->cannot('view-virtual-services', Role::class)) {
+                return back()->with('fail', $this->permissionDeniedMessage('view-virtual-services'));
             }
             //
             session(['participation_id' => $id]); // save participation id in session.
@@ -125,8 +125,8 @@ class VirtualServiceController extends Controller
      */
     public function update(Request $request, $id)
     {
-        if ($request->user()->cannot('UPDATE_VIRTUAL_SERVICES', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('UPDATE_VIRTUAL_SERVICES'));
+        if ($request->user()->cannot('update-virtual-services', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('update-virtual-services'));
         }
         //
         $request->validate([
@@ -166,8 +166,8 @@ class VirtualServiceController extends Controller
      */
     public function destroy(Request $request, $id)
     {
-        if ($request->user()->cannot('DELETE_VIRTUAL_SERVICE', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('DELETE_VIRTUAL_SERVICE'));
+        if ($request->user()->cannot('delete-virtual-service', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('delete-virtual-service'));
         }
         //
         try {

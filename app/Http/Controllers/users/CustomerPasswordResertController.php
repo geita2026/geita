@@ -16,9 +16,9 @@ class CustomerPasswordResertController extends Controller
      */
     public function index(Request $request)
     {
-        if($request->user()->cannot('RESET_CUSTOMER_PASSWORD_RESET',User::class))
+        if($request->user()->cannot('view-customer-password-reset-submenu',User::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('RESET_CUSTOMER_PASSWORD_RESET'));
+            return back()->with('fail',$this->permissionDeniedMessage('view-customer-password-reset-submenu'));
         }
         $event = events::where('event_status', 1)->first();
         if (!$event) {

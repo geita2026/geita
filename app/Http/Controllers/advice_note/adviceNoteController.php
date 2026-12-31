@@ -55,8 +55,8 @@ class adviceNoteController extends Controller
     {
         #---------------------------------- INTERNAL USERS--------------------------#
         if (Auth::user()->account_type == 1) {
-            if ($request->user()->cannot('MANAGE_INVOICES', Role::class)) {
-                return back()->with('fail', $this->permissionDeniedMessage('MANAGE_INVOICES'));
+            if ($request->user()->cannot('view-invoice-submenu', Role::class)) {
+                return back()->with('fail', $this->permissionDeniedMessage('view-invoice-submenu'));
             }
 
             $advice_note = advice_notes::orderBy('advice_note_created_at', 'DESC')
@@ -88,8 +88,8 @@ class adviceNoteController extends Controller
 
         #------------------------- EXTERNAL USERS----------------------------#
         elseif (Auth::user()->account_type == 2) {
-            if ($request->user()->cannot('MANAGE_INVOICES', Role::class)) {
-                return back()->with('fail', $this->permissionDeniedMessage('MANAGE_INVOICES'));
+            if ($request->user()->cannot('view-invoice-submenu', Role::class)) {
+                return back()->with('fail', $this->permissionDeniedMessage('view-invoice-submenu'));
             }
             //CURRENT EVENT INVOICES
             $advice_note = advice_notes::orderBy('advice_note_created_at', 'DESC')
@@ -132,8 +132,8 @@ class adviceNoteController extends Controller
     {
         #---------------------------------- INTERNAL USERS--------------------------#
         if (Auth::user()->account_type == 1) {
-            if ($request->user()->cannot('MANAGE_INVOICES', Role::class)) {
-                return back()->with('fail', $this->permissionDeniedMessage('MANAGE_INVOICES'));
+            if ($request->user()->cannot('view-invoice-submenu', Role::class)) {
+                return back()->with('fail', $this->permissionDeniedMessage('view-invoice-submenu'));
             }
 
             $advice_note = advice_notes::orderBy('advice_note_created_at', 'DESC')
@@ -165,8 +165,8 @@ class adviceNoteController extends Controller
 
         #------------------------- EXTERNAL USERS----------------------------#
         elseif (Auth::user()->account_type == 2) {
-            if ($request->user()->cannot('MANAGE_INVOICES', Role::class)) {
-                return back()->with('fail', $this->permissionDeniedMessage('MANAGE_INVOICES'));
+            if ($request->user()->cannot('view-invoice-submenu', Role::class)) {
+                return back()->with('fail', $this->permissionDeniedMessage('view-invoice-submenu'));
             }
             // CURRENT EVENT INVOICES
             $advice_note = advice_notes::orderBy('advice_note_created_at', 'DESC')
@@ -209,8 +209,8 @@ class adviceNoteController extends Controller
      */
     public function store(Request $request)
     {
-        if ($request->user()->cannot('MANAGE_INVOICES', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('MANAGE_INVOICES'));
+        if ($request->user()->cannot('create-invoice', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('create-invoice'));
         }
         $request->validate([
             'company_id' => 'required',
@@ -255,7 +255,7 @@ class adviceNoteController extends Controller
             # ------generate advice note  for customer Booking.-----#
             if ($request->advice_note) {
                 DB::beginTransaction();
-                $vat = $request->vat;
+                $vat = (int) DefaultSettings::vatEnabled();
                 $adviceNote = "INV-" . random_int(5000, 9999) . "-" . random_int(1000, 4999) . "-00" . date('y'); //advice note id created here
                 advice_notes::create([
                     'advice_note_id' => $adviceNote,
@@ -324,8 +324,8 @@ class adviceNoteController extends Controller
      */
     public function show(Request $request, $id)
     {
-        if ($request->user()->cannot('MANAGE_INVOICES', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('MANAGE_INVOICES'));
+        if ($request->user()->cannot('view-invoice', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('view-invoice'));
         }
         //advice note details
         $adviceNotes = advice_notes::visibleTo($request->user())
@@ -355,7 +355,7 @@ class adviceNoteController extends Controller
                 'advice_note_status',
                 'event_name',
                 'event_descriptions',
-                'vat',
+                'vat', 'total_vat_amount',
                 'total_amount',
                 'currency',
                 'advice_notes.control_number',
@@ -428,8 +428,8 @@ class adviceNoteController extends Controller
      */
     public function edit(Request $request, $id)
     {
-        if ($request->user()->cannot('MAPP_INVOICES', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('MAPP_INVOICES'));
+        if ($request->user()->cannot('map-invoice', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('map-invoice'));
         }
         try {
             advice_notes::find($id)->update([
@@ -451,6 +451,10 @@ class adviceNoteController extends Controller
      */
     public function update(Request $request, $id)
     {
+        if (in_array($request->change_currency, [1, 2])) {
+            $this->authorize('change-invoice-currency');
+        }
+
         try {
             #******************** CHANGE CURRENCY ****************#
             if ($request->change_currency == 1) {
@@ -464,8 +468,8 @@ class adviceNoteController extends Controller
 
             #----- APPROVE INVOICE -----#
             if ($request->source == 1) {
-                if ($request->user()->cannot('REQUEST_ADVICE_NOTE', Role::class)) {
-                    return back()->with('fail', $this->permissionDeniedMessage('REQUEST_ADVICE_NOTE'));
+                if ($request->user()->cannot('request-control-number', Role::class)) {
+                    return back()->with('fail', $this->permissionDeniedMessage('request-control-number'));
                 }
                 #------- CHANGING CURRENCY ------#
                 $rate = DefaultSettings::first()->exchangeRate ?? 2700;
@@ -508,8 +512,8 @@ class adviceNoteController extends Controller
     {
 
         try {
-            if ($request->user()->cannot('CANCEL_INVOICES', Role::class)) {
-                return back()->with('fail', $this->permissionDeniedMessage('CANCEL_INVOICES'));
+            if ($request->user()->cannot('cancel-invoice', Role::class)) {
+                return back()->with('fail', $this->permissionDeniedMessage('cancel-invoice'));
             }
             if (empty($request->reasons)) {
                 return back()->with('fail', 'Please, give reasons why do you cancel this Advice Note');
@@ -563,8 +567,8 @@ class adviceNoteController extends Controller
     public function reviewInvoiceDiscount(Request $request, $id)
     {
         try {
-            if ($request->user()->cannot('APPLY_DISCOUNT', Role::class)) {
-                return back()->with('fail', $this->permissionDeniedMessage('APPLY_DISCOUNT'));
+            if ($request->user()->cannot('apply-discount', Role::class)) {
+                return back()->with('fail', $this->permissionDeniedMessage('apply-discount'));
             }
             $adviceNotes = advice_notes::visibleTo($request->user())
                 ->leftJoin('companies', 'companies.companyID', '=', 'advice_notes.company_id')
@@ -592,7 +596,7 @@ class adviceNoteController extends Controller
                     'advice_note_status',
                     'event_name',
                     'event_descriptions',
-                    'vat',
+                    'vat', 'total_vat_amount',
                     'total_amount',
                     'currency',
                     'advice_notes.control_number',
@@ -629,8 +633,8 @@ class adviceNoteController extends Controller
     public function applyDiscount(Request $request)
     {
         try {
-            if ($request->user()->cannot('APPLY_DISCOUNT', Role::class)) {
-                return back()->with('fail', $this->permissionDeniedMessage('APPLY_DISCOUNT'));
+            if ($request->user()->cannot('apply-discount', Role::class)) {
+                return back()->with('fail', $this->permissionDeniedMessage('apply-discount'));
             }
             $validator = Validator::make($request->all(), [
                 'discount' => 'required|numeric',
@@ -666,8 +670,8 @@ class adviceNoteController extends Controller
     public function approveDiscount(Request $request)
     {
         try {
-            if ($request->user()->cannot('APPLY_DISCOUNT', Role::class)) {
-                return back()->with('fail', $this->permissionDeniedMessage('APPLY_DISCOUNT'));
+            if ($request->user()->cannot('approve-discount', Role::class)) {
+                return back()->with('fail', $this->permissionDeniedMessage('approve-discount'));
             }
             $validator = Validator::make($request->all(), [
                 'comment' => 'required',
@@ -687,10 +691,7 @@ class adviceNoteController extends Controller
             ]);
 
             if ($request->descision == 'APPROVED') {
-                if ($request->user()->cannot('APPROVE_ADVICE_NOTE', Role::class)) {
-                    return back()->with('fail', $this->permissionDeniedMessage('APPROVE_ADVICE_NOTE'));
-                }
-                if (Auth::user()->user_uuid != $invoice->initially_assessed_by) {
+                if (Auth::user()->user_uuid == $invoice->initially_assessed_by) {
                     return back()->with('fail', 'The Discount Approver must be different from dicount Requester');
                 }
 
@@ -703,21 +704,18 @@ class adviceNoteController extends Controller
                 }
                 $part = particulars::where('advice_note_id', $id)->get();
                 $amountAfterDisWithoutVat = 0;
-                $vat = 0;
                 foreach ($part as  $value) {
                     $amountAfterDisWithoutVat = $amountAfterDisWithoutVat + ($value->particular_quantity * $value->cost_for_one_particular);
                 }
-                if (advice_notes::find($id)->vat == 1) {
-                    $vat = ceil(($amountAfterDisWithoutVat * 0.18) * 100) / 100;
-                }
-
-                $totalAmount = ceil(($amountAfterDisWithoutVat + $vat) * 100) / 100;
                 $adviceNote = advice_notes::find($id);
+                $vat = DefaultSettings::vatAmount($amountAfterDisWithoutVat, $adviceNote->vat > 0);
+                $totalAmount = round($amountAfterDisWithoutVat + $vat, 2);
                 $discountAmount = ceil(($adviceNote->total_amount * ($adviceNote->discount / 100)) * 100) / 100;
 
                 $adviceNote->update([
                     'finally_assessed_by' => Auth::user()->user_uuid,
                     'total_amount' => $totalAmount,
+                    'total_vat_amount' => $vat,
                     'balance' => $totalAmount,
                     'discountAmount' => $discountAmount,
                 ]);

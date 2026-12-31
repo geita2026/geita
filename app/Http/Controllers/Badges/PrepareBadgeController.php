@@ -24,9 +24,9 @@ class PrepareBadgeController extends Controller
         $this->middleware('auth');
     }
     public function index(Request $request)
-    {  if($request->user()->cannot('VIEW_BADGES_LIST',Role::class))
+    {  if($request->user()->cannot('view-prepare-badge-submenu',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('VIEW_BADGES_LIST'));
+            return back()->with('fail',$this->permissionDeniedMessage('view-prepare-badge-submenu'));
         }
         //
 
@@ -62,9 +62,9 @@ class PrepareBadgeController extends Controller
      */
     public function create(Request $request)
     {
-        if($request->user()->cannot('VIEW_BADGES_LIST',Role::class))
+        if($request->user()->cannot('view-prepare-badge-submenu',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('VIEW_BADGES_LIST'));
+            return back()->with('fail',$this->permissionDeniedMessage('view-prepare-badge-submenu'));
         }
         //
         if (Auth::user()->account_type==1) {
@@ -107,9 +107,9 @@ class PrepareBadgeController extends Controller
      */
     public function show(Request $request,$id)
     {
-        if($request->user()->cannot('VIEW_BADGES_LIST',Role::class))
+        if($request->user()->cannot('view-prepare-badge-submenu',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('VIEW_BADGES_LIST'));
+            return back()->with('fail',$this->permissionDeniedMessage('view-prepare-badge-submenu'));
         }
         //
         $SearchSessionId=Str::uuid();

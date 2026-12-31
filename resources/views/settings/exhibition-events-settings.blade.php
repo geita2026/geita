@@ -76,7 +76,7 @@
             <div class="panel-body">
 
                 {{-- ADD EVENT --}}
-                @can('CREATE_EXHIBITION_EVENT')
+                @can('create-exhibition-event')
                 <div class="form-group text-right">
                     <button class="btn btn-default border-primary text-primary"
                             data-toggle="modal"
@@ -131,7 +131,7 @@
                                                 <i class="icon-menu4"></i>
                                             </a>
                                             <ul class="dropdown-menu dropdown-menu-right">
-                                                @can('UPDATE_EXHIBITION_EVENT')
+                                                @can('update-exhibition-event')
                                                 <li>
                                                     <a data-toggle="modal"
                                                        data-target="#edit{{ $item->event_id }}">
@@ -139,7 +139,7 @@
                                                     </a>
                                                 </li>
                                                 @endcan
-                                                @can('DELETE_EXHIBITION_EVENT')
+                                                @can('delete-exhibition-event')
                                                 <li>
                                                     <a data-toggle="modal"
                                                        data-target="#delete{{ $item->event_id }}"
@@ -235,7 +235,7 @@
     </div>
 
     {{-- CREATE MODAL --}}
-    @can('CREATE_EXHIBITION_EVENT')
+    @can('create-exhibition-event')
     <div id="new_event" class="modal fade">
         <div class="modal-dialog modal-lg">
             <form action="{{ route('Exhibition-Events.store') }}" method="POST">

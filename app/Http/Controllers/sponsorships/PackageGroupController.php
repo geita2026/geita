@@ -24,8 +24,8 @@ class PackageGroupController extends Controller
     public function index(Request $request)
     {
         try {
-            if ($request->user()->cannot('MANAGE_PACKAGE_GROUP', Role::class)) {
-                return back()->with('fail', $this->permissionDeniedMessage('MANAGE_PACKAGE_GROUP'));
+            if ($request->user()->cannot('view-package-group-submenu', Role::class)) {
+                return back()->with('fail', $this->permissionDeniedMessage('view-package-group-submenu'));
             }
             $packageCategories = PackageGroup::get();
             return view('sponsorship.PackageGroups', compact('packageCategories'));
@@ -43,8 +43,8 @@ class PackageGroupController extends Controller
     public function edit(Request $request, $id)
     {
         try {
-            if ($request->user()->cannot('MANAGE_PACKAGE_GROUP', Role::class)) {
-                return back()->with('fail', $this->permissionDeniedMessage('MANAGE_PACKAGE_GROUP'));
+            if ($request->user()->cannot('update-package-group', Role::class)) {
+                return back()->with('fail', $this->permissionDeniedMessage('update-package-group'));
             }
             $packageCategories = PackageGroup::where('packageGroupId', $id)->get();
             return view('sponsorship.UpdatePackageGroups', compact('packageCategories'));
@@ -62,8 +62,8 @@ class PackageGroupController extends Controller
      */
     public function update(Request $request, $id)
     {
-        if ($request->user()->cannot('MANAGE_PACKAGE_GROUP', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('MANAGE_PACKAGE_GROUP'));
+        if ($request->user()->cannot('update-package-group', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('update-package-group'));
         }
         $request->validate([
             'packageGroupName' => 'required',
@@ -100,8 +100,8 @@ class PackageGroupController extends Controller
      */
     public function create(Request $request)
     {
-        if ($request->user()->cannot('MANAGE_PACKAGE_GROUP', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('MANAGE_PACKAGE_GROUP'));
+        if ($request->user()->cannot('create-package-group', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('create-package-group'));
         }
 
         return view('sponsorship.CreatePackageGroup');
@@ -112,8 +112,8 @@ class PackageGroupController extends Controller
      */
     public function store(Request $request)
     {
-        if ($request->user()->cannot('MANAGE_PACKAGE_GROUP', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('MANAGE_PACKAGE_GROUP'));
+        if ($request->user()->cannot('create-package-group', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('create-package-group'));
         }
 
         $request->validate([

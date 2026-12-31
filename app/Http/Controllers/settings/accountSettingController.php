@@ -19,9 +19,9 @@ class accountSettingController extends Controller
     }
     public function index(Request $request)
     {
-        if($request->user()->cannot('ACCOUNT_SETTINGS',Role::class))
+        if($request->user()->cannot('account-settings',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('ACCOUNT_SETTINGS'));
+            return back()->with('fail',$this->permissionDeniedMessage('account-settings'));
         }
         return view('settings.account_setting');
     }

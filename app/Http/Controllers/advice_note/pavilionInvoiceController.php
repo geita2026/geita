@@ -15,8 +15,8 @@ class pavilionInvoiceController extends Controller
      */
     public function index(Request $request)
     {
-        if ($request->user()->cannot('VIEW_ALL_ADVICE_NOTE', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('VIEW_ALL_ADVICE_NOTE'));
+        if ($request->user()->cannot('view-all-advice-note', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('view-all-advice-note'));
         }
         
     }

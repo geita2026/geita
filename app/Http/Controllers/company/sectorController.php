@@ -22,8 +22,8 @@ class sectorController extends Controller
 
     public function index(Request $request)
     {
-        if ($request->user()->cannot('MANAGE_SECTOR', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('MANAGE_SECTOR'));
+        if ($request->user()->cannot('view-sector-submenu', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('view-sector-submenu'));
         }
 
         $search = trim((string) $request->get('search', ''));
@@ -65,8 +65,8 @@ class sectorController extends Controller
 
     public function store(Request $request)
     {
-        if ($request->user()->cannot('MANAGE_SECTOR', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('MANAGE_SECTOR'));
+        if ($request->user()->cannot('create-sector', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('create-sector'));
         }
 
         $validator = Validator::make($request->all(), [
@@ -103,8 +103,8 @@ class sectorController extends Controller
 
     public function update(Request $request, $id)
     {
-        if ($request->user()->cannot('MANAGE_SECTOR', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('MANAGE_SECTOR'));
+        if ($request->user()->cannot('update-sector', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('update-sector'));
         }
 
         $sector = sectors::find($id);
@@ -153,8 +153,8 @@ class sectorController extends Controller
 
     public function destroy(Request $request, $id)
     {
-        if ($request->user()->cannot('DELETE_SECTOR', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('DELETE_SECTOR'));
+        if ($request->user()->cannot('delete-sector', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('delete-sector'));
         }
 
         try {

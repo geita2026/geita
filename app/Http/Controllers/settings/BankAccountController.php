@@ -21,9 +21,9 @@ class BankAccountController extends Controller
     }
     public function index(Request $request)
     {
-        if($request->user()->cannot('VIEW_BANK_ACCOUNT_SUBMENU',Role::class))
+        if($request->user()->cannot('view-bank-account-submenu',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('VIEW_BANK_ACCOUNT_SUBMENU'));
+            return back()->with('fail',$this->permissionDeniedMessage('view-bank-account-submenu'));
         }
         $banks=BankAccount::get();
         return view('settings.BankAccounts',compact('banks'));
@@ -36,9 +36,9 @@ class BankAccountController extends Controller
      */
     public function store(Request $request)
     {
-        if($request->user()->cannot('CREATE_BANK_ACCOUNT',Role::class))
+        if($request->user()->cannot('create-bank-account',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('CREATE_BANK_ACCOUNT'));
+            return back()->with('fail',$this->permissionDeniedMessage('create-bank-account'));
         }
 
         // return $request;
@@ -77,9 +77,9 @@ class BankAccountController extends Controller
      */
     public function show(Request $request,$id)
     {
-        if($request->user()->cannot('CREATE_BANK_ACCOUNT',Role::class))
+        if($request->user()->cannot('view-bank-account',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('CREATE_BANK_ACCOUNT'));
+            return back()->with('fail',$this->permissionDeniedMessage('view-bank-account'));
         }
     }
 
@@ -92,9 +92,9 @@ class BankAccountController extends Controller
      */
     public function update(Request $request, $id)
     {
-        if($request->user()->cannot('UPDATE_BANK_ACCOUNT',Role::class))
+        if($request->user()->cannot('update-bank-account',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('UPDATE_BANK_ACCOUNT'));
+            return back()->with('fail',$this->permissionDeniedMessage('update-bank-account'));
         }
         // return $request;
         $request->validate([
@@ -132,9 +132,9 @@ class BankAccountController extends Controller
      */
     public function destroy(Request $request,$id)
     {
-        if($request->user()->cannot('DELETE_BANK_ACCOUNT',Role::class))
+        if($request->user()->cannot('delete-bank-account',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('DELETE_BANK_ACCOUNT'));
+            return back()->with('fail',$this->permissionDeniedMessage('delete-bank-account'));
         }
     }
 }

@@ -24,8 +24,8 @@ class DefaultSettingsController extends Controller
      */
     public function index(Request $request)
     {
-        if ($request->user()->cannot('VIEW_DEFAULT_SETTINGS_SUBMENU', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('VIEW_DEFAULT_SETTINGS_SUBMENU'));
+        if ($request->user()->cannot('view-default-settings-submenu', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('view-default-settings-submenu'));
         }
 
         $item   = DefaultSettings::limit(1)->first();
@@ -40,8 +40,8 @@ class DefaultSettingsController extends Controller
      */
     public function update(Request $request)
     {
-        if ($request->user()->cannot('CREATE_DEFAULT_SETTINGS', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('CREATE_DEFAULT_SETTINGS'));
+        if ($request->user()->cannot('update-default-settings', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('update-default-settings'));
         }
 
         
@@ -50,6 +50,7 @@ class DefaultSettingsController extends Controller
             'system_title'=>'required|string|max:150',
             'system_version'=>'required|string|max:20',
             'invoice_deadline_date'=>'required',
+            'vat_enabled'=>'required|boolean',
             'active_event'=>'required|uuid|exists:events,event_id',
         ]);
         if($validator->fails()){
@@ -88,6 +89,7 @@ class DefaultSettingsController extends Controller
                     'applicationStatus'     => $request->applicationStatus,
                     'exchangeRate'           => $request->exchangeRate,
                     'allowedNetworks'         => $request->allowedNetworks,
+                    'vat_enabled'           => $request->boolean('vat_enabled'),
                     'badge_live_test'         => $request->boolean('badge_live_test'),
                 ]
             );

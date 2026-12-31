@@ -85,10 +85,14 @@
 
                                 <!-- TSRN -->
                                 <td>
+                                    @can('view-company')
                                     <a href="{{ route('company_profile', ['companyId' => $item->registrationID]) }}"
                                         class="text-bold text-primary">
                                         {{ $item->registrationID }}
                                     </a>
+                                    @else
+                                        {{ $item->registrationID }}
+                                    @endcan
                                 </td>
 
                                 <!-- COMPANY -->
@@ -120,10 +124,12 @@
 
                                 <!-- ACTION -->
                                 <td class="text-center">
+                                    @can('view-company')
                                     <a href="{{ route('company_profile', ['companyId' => $item->registrationID]) }}"
                                         class="btn btn-xs btn-primary">
                                         Manage Profile <i class="icon-arrow-right13"></i>
                                     </a>
+                                    @endcan
                                 </td>
                             </tr>
 

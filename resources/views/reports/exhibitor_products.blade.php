@@ -92,14 +92,14 @@
                                     <i class="icon-menu4"></i>
                                 </a>
                                 <ul class="dropdown-menu dropdown-menu-right">
-                                   @can('UPDATE_PRODUCT')
+                                   @can('update-product')
                                 <li>
                                     <a  class=" text-primary"><i class=" icon-pencil7"></i> Edit Products</a>
                                 </li>
                                    @endcan
 
 
-                                    @can('DELETE_PRODUCT')
+                                    @can('delete-product')
                                     <li>
                                         <a  data-toggle="modal" data-target="#delete_product{{ $value->exhibition_product_id}}" class=" text-danger"><i class="icon-bin"></i> Delete Products</a>
                                     </li>

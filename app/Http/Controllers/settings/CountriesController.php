@@ -22,9 +22,9 @@ class CountriesController extends Controller
     public function index(Request $request)
     {
 
-        if($request->user()->cannot('CREATE_COMPANY',Role::class))
+        if($request->user()->cannot('view-country-submenu',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('CREATE_COMPANY'));
+            return back()->with('fail',$this->permissionDeniedMessage('view-country-submenu'));
         }
 
         $countries=Country::orderBy('country_name','ASC')->get(['country_id','country_name','country_short_code','phone_code']);
@@ -48,9 +48,9 @@ class CountriesController extends Controller
      */
     public function store(Request $request)
     {
-        if($request->user()->cannot('CREATE_COMPANY',Role::class))
+        if($request->user()->cannot('create-country',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('CREATE_COMPANY'));
+            return back()->with('fail',$this->permissionDeniedMessage('create-country'));
         }
         //
 
@@ -81,9 +81,9 @@ class CountriesController extends Controller
      */
     public function update(Request $request, $id)
     {
-        if($request->user()->cannot('UPDATE_COUNTRY',Role::class))
+        if($request->user()->cannot('update-country',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('UPDATE_COUNTRY'));
+            return back()->with('fail',$this->permissionDeniedMessage('update-country'));
         }
         //
         $request->validate([
@@ -111,9 +111,9 @@ class CountriesController extends Controller
      */
     public function destroy(Request $request,$id)
     {
-        if($request->user()->cannot('DELETE_COUNTRY',Role::class))
+        if($request->user()->cannot('delete-country',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('DELETE_COUNTRY'));
+            return back()->with('fail',$this->permissionDeniedMessage('delete-country'));
         }
         //
         try {

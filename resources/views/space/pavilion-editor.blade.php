@@ -124,7 +124,7 @@
             </form>
 
             @if ($editing && $pavilion->space_status !== 'SUNSPENDED')
-                @can('DELETE_PAVILION', \Spatie\Permission\Models\Role::class)
+                @can('delete-pavilion', \Spatie\Permission\Models\Role::class)
                     <section class="pavilion-danger" aria-labelledby="pavilion-suspend-title">
                         <div>
                             <h2 id="pavilion-suspend-title">Suspend pavilion</h2>

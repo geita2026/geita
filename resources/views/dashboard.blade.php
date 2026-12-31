@@ -23,15 +23,15 @@
                 @if (!$event)
                     <h1>Exhibition dashboard</h1>
                     <p>No exhibition event is active.</p>
-                    @can('VIEW_EXHIBITION_EVENT_SUBMENU', \Spatie\Permission\Models\Role::class)
+                    @can('view-exhibition-event-submenu', \Spatie\Permission\Models\Role::class)
                         <a class="btn btn-primary" href="{{ route('Exhibition-Events.index') }}">Manage exhibition events</a>
                     @else
                         <p>Ask an administrator to activate an exhibition event.</p>
                     @endcan
                 @else
                 @php
-                    $canBook = Auth::user()->can('BOOK_SPACE');
-                    $canBrowseSpaces = $canBook || Auth::user()->can('VIEW_BOOKING_SUBMENU');
+                    $canBook = Auth::user()->can('book-space');
+                    $canBrowseSpaces = $canBook || Auth::user()->can('view-booking-submenu');
                     $invoiceCount = $invoiceTotals->sum('invoice_count');
                     $bookingBars = [
                         ['label' => 'Awaiting invoice', 'value' => $draftSpaces],
@@ -104,7 +104,7 @@
                                 @if (!$draftSpaces && !$invoicedSpaces)
                                     <p class="dashboard-empty">No space reservations for this event yet.</p>
                                 @endif
-                                @if ($isStaff && Auth::user()->can('VIEW_PENDING_BOOKING'))
+                                @if ($isStaff && Auth::user()->can('view-pending-booking'))
                                     <a class="dashboard-panel-link" href="{{ route('pending_bookings') }}">View pending bookings <i class="icon-arrow-right13" aria-hidden="true"></i></a>
                                 @elseif (!$isStaff && $bookingOpen && $canBook && $draftSpaces)
                                     <a class="dashboard-panel-link" href="{{ route('booking.edit', ['booking' => 'booking']) }}">Continue to booking cart <i class="icon-arrow-right13" aria-hidden="true"></i></a>

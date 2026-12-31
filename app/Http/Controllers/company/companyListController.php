@@ -27,9 +27,9 @@ class companyListController extends Controller
     }
     public function index(Request $request)
     {
-        if($request->user()->cannot('VIEW_COMPANY_PROFILE_SUBMENU',Role::class))
+        if($request->user()->cannot('view-company-profile-submenu',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('VIEW_COMPANY_PROFILE_SUBMENU'));
+            return back()->with('fail',$this->permissionDeniedMessage('view-company-profile-submenu'));
         }
         $company_list = $this->companyProfileQuery()
             ->addSelect('companies.companyID', 'companies.companyName', 'companies.companyPhone', 'companies.companyEmail')
@@ -50,9 +50,9 @@ class companyListController extends Controller
     public function show(Request $request,$id)
     {
 
-        if($request->user()->cannot('VIEW_COMPANY_PROFILE',Role::class))
+        if($request->user()->cannot('view-company-profile',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('VIEW_COMPANY_PROFILE'));
+            return back()->with('fail',$this->permissionDeniedMessage('view-company-profile'));
         }
 
         return $this->companyProfileView($id);
@@ -69,9 +69,9 @@ class companyListController extends Controller
      */
     public function update(Request $request, $id)
     {
-        if($request->user()->cannot('UPDATE_COMPANY_PROFILE',Role::class))
+        if($request->user()->cannot('update-company-profile',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('UPDATE_COMPANY_PROFILE'));
+            return back()->with('fail',$this->permissionDeniedMessage('update-company-profile'));
         }
         $data = $request->validate([
             'company_name' => ['required', 'string', 'max:255'],
@@ -147,9 +147,9 @@ class companyListController extends Controller
     public function edit(Request $request,$id)
     {
 
-        if($request->user()->cannot('VIEW_COMPANY_PROFILE',Role::class))
+        if($request->user()->cannot('make-as-exhibitor',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('VIEW_COMPANY_PROFILE'));
+            return back()->with('fail',$this->permissionDeniedMessage('make-as-exhibitor'));
         }
         try
         {

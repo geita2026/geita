@@ -23,9 +23,9 @@ class userAuditController extends Controller
     public function index(Request $request)
     {
         //
-        if($request->user()->cannot('VIEW_AUDIT_SUBMENU',Permission::class))
+        if($request->user()->cannot('view-audit-submenu',Permission::class))
         {
-           return back()->with('fail',$this->permissionDeniedMessage('VIEW_AUDIT_SUBMENU'));
+           return back()->with('fail',$this->permissionDeniedMessage('view-audit-submenu'));
         }
         $data=DB::table('audits')->orderBy('created_at','DESC')->leftJoin('users','audits.user_id','=','users.id')
         ->paginate(10,['first_name','middle_name','last_name','audits.id','auditable_type','audits.created_at','event']);
@@ -41,9 +41,9 @@ class userAuditController extends Controller
      */
     public function show(Request $request,$id)
     {
-        if($request->user()->cannot('VIEW_AUDIT_SUBMENU',Permission::class))
+        if($request->user()->cannot('view-audit-submenu',Permission::class))
         {
-           return back()->with('fail',$this->permissionDeniedMessage('VIEW_AUDIT_SUBMENU'));
+           return back()->with('fail',$this->permissionDeniedMessage('view-audit-submenu'));
         }
 
 
@@ -60,9 +60,9 @@ class userAuditController extends Controller
      */
     public function edit(Request $request,$id)
     {
-        if($request->user()->cannot('VIEW_AUDIT_SUBMENU',Permission::class))
+        if($request->user()->cannot('view-audit-submenu',Permission::class))
         {
-           return back()->with('fail',$this->permissionDeniedMessage('VIEW_AUDIT_SUBMENU'));
+           return back()->with('fail',$this->permissionDeniedMessage('view-audit-submenu'));
         }
         //
 
@@ -89,9 +89,9 @@ class userAuditController extends Controller
      */
     public function destroy(Request $request, $id)
     {
-        if($request->user()->cannot('DELETE_AUDIT',Permission::class))
+        if($request->user()->cannot('delete-audit',Permission::class))
         {
-            return back()->with('fail', $this->permissionDeniedMessage('DELETE_AUDIT'));
+            return back()->with('fail', $this->permissionDeniedMessage('delete-audit'));
         }
         try {
             DB::delete("delete from audits where id ='$id'");

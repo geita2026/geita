@@ -44,7 +44,7 @@
 
         <div class=" row">
              {{--  boked vs Unbooked  --}}
-             @can('VIEW_ANY_BOOKED_SERVICE')
+             @can('view-any-booked-service')
              <a href="{{ route('book-services.create') }}">
                  <div class="form-group col-md-4 mt-20">
                      <button class=" btn bg-purple btn-block btn-float btn-float-lg" type="button" data-popup="tooltip" title="Click to book service">
@@ -57,7 +57,7 @@
               {{--  //end  --}}
 
                {{--  My space  --}}
-             @can('VIEW_PAID_INVOICE')
+             @can('view-paid-invoice')
              <a href="#">
                  <div class="form-group col-md-4 mt-20">
                      <button class=" btn bg-success btn-block btn-float btn-float-lg" type="button" data-popup="tooltip" title="Click to view Your space">

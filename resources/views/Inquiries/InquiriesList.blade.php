@@ -126,36 +126,6 @@
                                 </div>
                                 <!-- /edit role modal -->
 
-                                {{-- delete modal --}}
-                                <div enquiryId="delete_permission{{ $item->enquiryId }}" class="modal fade"
-                                    aria-modal="true">
-                                    <div class="modal-dialog modal-md">
-                                        <div class="modal-content">
-                                            <div class="modal-header bg-danger">
-                                                <button type="button" class="close"
-                                                    data-dismiss="modal">&times;</button>
-                                                <h5 class="modal-title">Are you sure you whant to delete this permission
-                                                    ?</h5>
-                                            </div>
-                                            <div class="modal-body">
-                                                <form
-                                                    action="{{ route('permissions.destroy', ['permission' => $item->enquiryId]) }}"
-                                                    method="POST">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <div class=" text-right">
-                                                        <button type="button" data-dismiss="modal"
-                                                            class=" btn btn-secondary">Close</button>
-                                                        <button type="submit" class="btn btn-danger ml-20">Yes,
-                                                            Delete</button>
-                                                    </div>
-                                                </form>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                {{-- DELETE --}}
-
                             </tr>
                             @php
                                 $i++;
@@ -170,38 +140,5 @@
         </div>
     </div>
     <!-- /dashboard content -->
-    {{-- add role modal --}}
-    <form data-action="{{ route('permissions.store') }}" method="POST" enquiryId="add_pamission"
-        enctype="multipart/form-data">
-        @csrf
-        <div enquiryId="add_role" class="modal fade" aria-modal="true">
-            <div class="modal-dialog modal-md">
-                <div class="modal-content">
-                    <div class="modal-header bg-blue">
-                        <button type="button" class="close" data-dismiss="modal">&times;</button>
-                        <h5 class="modal-title">Add user permissions.</h5>
-                    </div>
-                    <div class="modal-body">
-
-                        <div class="">
-                            <div class=" form-group">
-                                <label>permission name<i class=" text-danger">*</i></label>
-                                <input type="text" enquiryId="permission_name" name="permission_name"
-                                    class=" form-control" placeholder=" permission Name"
-                                    value="{{ old('permission_name') }}">
-                                <span class=" text-danger text-error permission_name_error"></span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-link" data-dismiss="modal">Close</button>
-                        <button type="submit" class="btn btn-primary btn-ladda btn-ladda-spinner"><span
-                                class="ladda-label">Add-permission</span></button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </form>
-    {{--  end  --}}
 </x-app-layout>
 

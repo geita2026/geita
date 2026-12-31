@@ -27,8 +27,8 @@ class VistorsController extends Controller
 
     public function index(Request $request)
     {
-        if ($request->user()->cannot('VIEW_VISITORS', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('VIEW_VISITORS'));
+        if ($request->user()->cannot('view-visitors', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('view-visitors'));
         }
         //
 

@@ -29,8 +29,8 @@ class ReUseBadgesController extends Controller
      */
     public function index(Request $request)
     {
-        if ($request->user()->cannot('REUSE_BADGES', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('REUSE_BADGES'));
+        if ($request->user()->cannot('view-reuse-badge-submenu', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('view-reuse-badge-submenu'));
         }
 
         try {
@@ -75,8 +75,8 @@ class ReUseBadgesController extends Controller
      */
     public function store(Request $request)
     {
-        if ($request->user()->cannot('REUSE_BADGES', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('REUSE_BADGES'));
+        if ($request->user()->cannot('reuse-badges', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('reuse-badges'));
         }
 
         $request->validate([
@@ -135,8 +135,8 @@ class ReUseBadgesController extends Controller
      */
     public function show(Request $request, $id)
     {
-        if ($request->user()->cannot('VIEW_MEMBER_BADGES', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('VIEW_MEMBER_BADGES'));
+        if ($request->user()->cannot('view-member-badges', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('view-member-badges'));
         }
 
         try {
@@ -223,6 +223,8 @@ class ReUseBadgesController extends Controller
      */
     public function edit($id)
     {
+        $this->authorize('reuse-badges');
+
         try {
             $response = Http::timeout(15)->get(
                 config('global.BACKUP_BASE_URL') . date('d_m_y') . '/' . $id
@@ -247,8 +249,8 @@ class ReUseBadgesController extends Controller
      */
     public function update(Request $request, $id)
     {
-        if ($request->user()->cannot('VIEW_MEMBER_BADGES', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('VIEW_MEMBER_BADGES'));
+        if ($request->user()->cannot('reuse-badges', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('reuse-badges'));
         }
 
         $request->validate([
@@ -308,8 +310,8 @@ class ReUseBadgesController extends Controller
      */
     public function destroy(Request $request, $id)
     {
-        if ($request->user()->cannot('VIEW_MEMBER_BADGES', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('VIEW_MEMBER_BADGES'));
+        if ($request->user()->cannot('delete-reused-badge', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('delete-reused-badge'));
         }
 
         try {

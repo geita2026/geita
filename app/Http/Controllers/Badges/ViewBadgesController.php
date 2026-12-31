@@ -28,8 +28,8 @@ class ViewBadgesController extends Controller
     }
     public function index(Request $request)
     {
-        if ($request->user()->cannot('VIEW_BADGES_LIST', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('VIEW_BADGES_LIST'));
+        if ($request->user()->cannot('view-print-badge-submenu', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('view-print-badge-submenu'));
         }
 
         $badges = CompanyMember::leftJoin('companies', 'company_members.company_id', '=', 'companies.companyID')
@@ -49,8 +49,8 @@ class ViewBadgesController extends Controller
      */
     public function create(Request $request)
     {
-        if ($request->user()->cannot('VIEW_BADGES_LIST', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('VIEW_BADGES_LIST'));
+        if ($request->user()->cannot('view-print-badge-submenu', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('view-print-badge-submenu'));
         }
         //
 
@@ -71,8 +71,8 @@ class ViewBadgesController extends Controller
      */
     public function show(Request $request, $id)
     {
-        if ($request->user()->cannot('PRINT_PRINT_BADGE', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('PRINT_PRINT_BADGE'));
+        if ($request->user()->cannot('print-badge', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('print-badge'));
         }
 
         # ── Resolve target badges (bulk form or single id) ──────────────
@@ -152,8 +152,8 @@ class ViewBadgesController extends Controller
      */
     public function update(Request $request, $id)
     {
-        if ($request->user()->cannot('VALIDATE_BADGES', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('VALIDATE_BADGES'));
+        if ($request->user()->cannot('validate-badges', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('validate-badges'));
         }
 
         // $badges=CompanyMember::leftJoin('companies')
@@ -209,8 +209,8 @@ Download TanTrade App for more information.";
 
     public function backPage(Request $request)
     {
-        if ($request->user()->cannot('PRINT_PRINT_BADGE', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('PRINT_PRINT_BADGE'));
+        if ($request->user()->cannot('print-badge', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('print-badge'));
         }
         #BackPage
         #PVCBackPage

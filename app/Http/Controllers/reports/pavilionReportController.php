@@ -23,9 +23,9 @@ class pavilionReportController extends Controller
     }
     public function index(Request $request)
     {
-        if($request->user()->cannot('VIEW_PAVILION_REPORT_SUBMENU',Role::class))
+        if($request->user()->cannot('view-pavilion-report-submenu',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('VIEW_PAVILION_REPORT_SUBMENU'));
+            return back()->with('fail',$this->permissionDeniedMessage('view-pavilion-report-submenu'));
         }
         //
 
@@ -66,9 +66,9 @@ class pavilionReportController extends Controller
     public function create(Request $request)
     {
         //
-        if($request->user()->cannot('VIEW_PAVILION_REPORT_SUBMENU',Role::class))
+        if($request->user()->cannot('view-pavilion-report-submenu',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('VIEW_PAVILION_REPORT_SUBMENU'));
+            return back()->with('fail',$this->permissionDeniedMessage('view-pavilion-report-submenu'));
         }
         return view('reports.booked-unbooked');
     }
@@ -82,9 +82,9 @@ class pavilionReportController extends Controller
     public function show(Request $request,$id)
     {
         //
-        if($request->user()->cannot('VIEW_PAVILION_REPORT_SUBMENU',Role::class))
+        if($request->user()->cannot('view-pavilion-report-submenu',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('VIEW_PAVILION_REPORT_SUBMENU'));
+            return back()->with('fail',$this->permissionDeniedMessage('view-pavilion-report-submenu'));
         }
         $pavilions=pavilions::leftJoin('space_categories','pavilions.pavilionCategory','=','space_categories.category_id')
 

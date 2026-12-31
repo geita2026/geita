@@ -21,8 +21,8 @@ class TextAdvertisementController extends Controller
      */
     public function index(Request $request)
     {
-        if ($request->user()->cannot('MANAGE_ADVATISMENT', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('MANAGE_ADVATISMENT'));
+        if ($request->user()->cannot('view-text-advertisement-submenu', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('view-text-advertisement-submenu'));
         }
         $advertisements = TextAdvertisement::get();
         return view('Advertisements.TextAdvertisements', compact('advertisements'));
@@ -36,8 +36,8 @@ class TextAdvertisementController extends Controller
      */
     public function store(Request $request)
     {
-        if ($request->user()->cannot('MANAGE_ADVATISMENT', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('MANAGE_ADVATISMENT'));
+        if ($request->user()->cannot('create-text-advertisement', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('create-text-advertisement'));
         }
         $request->validate([
             'advertisement_title' => 'required',
@@ -76,8 +76,8 @@ class TextAdvertisementController extends Controller
      */
     public function update(Request $request, $id)
     {
-        if ($request->user()->cannot('MANAGE_ADVATISMENTS', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('MANAGE_ADVATISMENTS'));
+        if ($request->user()->cannot('update-text-advertisement', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('update-text-advertisement'));
         }
 
         try {
@@ -122,6 +122,7 @@ class TextAdvertisementController extends Controller
      */
     public function destroy(Request $Request, $id)
     {
+        $this->authorize('delete-text-advertisement');
         try {
             $old = TextAdvertisement::find($id);
             if ($old->slidingImage != Null) {

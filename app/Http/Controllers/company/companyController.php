@@ -42,8 +42,8 @@ class companyController extends Controller
     public function index(Request $request)
     {
 
-        if ($request->user()->cannot('CREATE_COMPANY', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('CREATE_COMPANY'));
+        if ($request->user()->cannot('view-company-submenu', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('view-company-submenu'));
         }
         $request->session()->forget('TSRN');
         $query = companies::query()->where('companies.status', 1);
@@ -81,8 +81,8 @@ class companyController extends Controller
      */
     public function create(Request $request)
     {
-        if ($request->user()->cannot('CREATE_COMPANY', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('CREATE_COMPANY'));
+        if ($request->user()->cannot('create-company', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('create-company'));
         }
         $countries = Country::get(['country_name', 'country_short_code']);
         $sectors = sectors::get(['sectorID', 'sectorName']);
@@ -99,8 +99,8 @@ class companyController extends Controller
 
     public function store(Request $request)
     {
-        if ($request->user()->cannot('CREATE_COMPANY', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('CREATE_COMPANY'));
+        if ($request->user()->cannot('create-company', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('create-company'));
         }
         //
         $request->validate([
@@ -169,8 +169,8 @@ class companyController extends Controller
      */
     public function show(Request $request, $id)
     {
-        if ($request->user()->cannot('CREATE_COMPANY', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('CREATE_COMPANY'));
+        if ($request->user()->cannot('view-company', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('view-company'));
         }
         //
         $sectors = sectors::orderBy('sectorName', 'ASC')
@@ -187,8 +187,8 @@ class companyController extends Controller
      */
     public function edit(Request $request, $id)
     {
-        if ($request->user()->cannot('CREATE_COMPANY', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('CREATE_COMPANY'));
+        if ($request->user()->cannot('update-company', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('update-company'));
         }
         //
 
@@ -238,8 +238,8 @@ class companyController extends Controller
      */
     public function update(Request $request, $id)
     {
-        if ($request->user()->cannot('CREATE_COMPANY', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('CREATE_COMPANY'));
+        if ($request->user()->cannot('update-company', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('update-company'));
         }
         try {
             $validator = Validator::make($request->all(), [
@@ -350,8 +350,8 @@ class companyController extends Controller
      */
     public function destroy(Request $request, $id)
     {
-        if ($request->user()->cannot('DELETE_COMPANY', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('DELETE_COMPANY'));
+        if ($request->user()->cannot('delete-company', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('delete-company'));
         }
         //
         try {

@@ -22,7 +22,9 @@
 
                 <span class=" text-danger">@error('role_name') {{ $message }} @enderror</span>
                 <div class=" form-group text-right">
-                    <a href="{{ route('roles.create') }}" class=" btn btn-default border-primary" >Add Role <i class=" icon-add-to-list"></i></a>
+                    @can('create-role')
+                        <a href="{{ route('roles.create') }}" class=" btn btn-default border-primary" >Add Role <i class=" icon-add-to-list"></i></a>
+                    @endcan
                 </div>
 
                 <div class=" col-md-12 table-header">
@@ -45,8 +47,12 @@
                             <td class=" text-center">{{ $key+1 }}</td>
                             <th>{{ $item->name }}</th>
                            <td class=" text-center">
-                            <a href="{{ route('roles.show',['role'=>$item->id]) }}" class=" btn btn-primary">Asign Permision <i class=" icon-plus2"></i></a> || 
-                            <a data-toggle="modal" data-target="#delete_role{{ $item->id }}"  class=" btn btn-danger">Delete <i class=" icon-bin"></i></a>
+                            @can('update-role')
+                                <a href="{{ route('roles.show',['role'=>$item->id]) }}" class=" btn btn-primary">Assign permissions <i class=" icon-plus2"></i></a>
+                            @endcan
+                            @can('delete-role')
+                                <a data-toggle="modal" data-target="#delete_role{{ $item->id }}"  class=" btn btn-danger">Delete <i class=" icon-bin"></i></a>
+                            @endcan
                         </td>
                             {{--  Action selector  --}}
                             <div id="delete_role{{ $item->id }}" class="modal fade" aria-modal="true">

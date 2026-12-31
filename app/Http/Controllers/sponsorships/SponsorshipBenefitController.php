@@ -21,8 +21,8 @@ class SponsorshipBenefitController extends Controller
     public function index(Request $request)
     {
         try {
-            if ($request->user()->cannot('MANAGE_SPONSORSHIP', Role::class)) {
-                return back()->with('fail', $this->permissionDeniedMessage('MANAGE_SPONSORSHIP'));
+            if ($request->user()->cannot('view-sponsorship-benefit-submenu', Role::class)) {
+                return back()->with('fail', $this->permissionDeniedMessage('view-sponsorship-benefit-submenu'));
             }
             $benefits = SponsorshipBenefit::get();
             return view('sponsorship.PackagesBenefits', compact('benefits'));
@@ -40,8 +40,8 @@ class SponsorshipBenefitController extends Controller
     public function store(Request $request)
     {
         try {
-            if ($request->user()->cannot('MANAGE_SPONSORSHIP', Role::class)) {
-                return back()->with('fail', $this->permissionDeniedMessage('MANAGE_SPONSORSHIP'));
+            if ($request->user()->cannot('create-sponsorship-benefit', Role::class)) {
+                return back()->with('fail', $this->permissionDeniedMessage('create-sponsorship-benefit'));
             }
             $validator = Validator::make($request->all(), [
                 'benefitTitle' => 'required|unique:sponsorship_benefits,benefitTitle',
@@ -71,8 +71,8 @@ class SponsorshipBenefitController extends Controller
     public function update(Request $request, $id)
     {
         try {
-            if ($request->user()->cannot('MANAGE_SPONSORSHIP', Role::class)) {
-                return back()->with('fail', $this->permissionDeniedMessage('MANAGE_SPONSORSHIP'));
+            if ($request->user()->cannot('update-sponsorship-benefit', Role::class)) {
+                return back()->with('fail', $this->permissionDeniedMessage('update-sponsorship-benefit'));
             }
             $validator = Validator::make($request->all(), [
                 'benefitTitle' => 'required',
@@ -99,6 +99,7 @@ class SponsorshipBenefitController extends Controller
      */
     public function destroy($id)
     {
+        $this->authorize('delete-sponsorship-benefit');
         try {
             $benefit = sponsorship_package_contents::leftJoin('sponsorship_benefits', 'sponsorship_package_contents.benefitId', '=', 'sponsorship_benefits.benefitId')
                 ->where('sponsorship_package_contents.benefitId', $id)->get();

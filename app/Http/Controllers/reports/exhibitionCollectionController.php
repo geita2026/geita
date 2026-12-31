@@ -24,8 +24,8 @@ class exhibitionCollectionController extends Controller
      */
     public function index(Request $request)
     {
-        if ($request->user()->cannot('MANAGE_COLLECTION_REPORTS', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('MANAGE_COLLECTION_REPORTS'));
+        if ($request->user()->cannot('view-collection-report-submenu', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('view-collection-report-submenu'));
         }
 
         try {

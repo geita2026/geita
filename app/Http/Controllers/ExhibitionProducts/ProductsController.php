@@ -21,9 +21,9 @@ class ProductsController extends Controller
     }
     public function index(Request $request)
     {
-        if($request->user()->cannot('VIEW_PRODUCT_SUBMENU',Role::class))
+        if($request->user()->cannot('view-product-submenu',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('VIEW_PRODUCT_SUBMENU'));
+            return back()->with('fail',$this->permissionDeniedMessage('view-product-submenu'));
         }
         //
         $products=Product::get();
@@ -41,9 +41,9 @@ class ProductsController extends Controller
     public function store(Request $request)
     {
         //
-        if($request->user()->cannot('CREATE_PRODUCT',Role::class))
+        if($request->user()->cannot('create-product',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('CREATE_PRODUCT'));
+            return back()->with('fail',$this->permissionDeniedMessage('create-product'));
         }
 
         try {
@@ -70,9 +70,9 @@ class ProductsController extends Controller
      */
     public function update(Request $request, $id)
     {
-        if($request->user()->cannot('UPDATE_PRODUCT',Role::class))
+        if($request->user()->cannot('update-product',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('UPDATE_PRODUCT'));
+            return back()->with('fail',$this->permissionDeniedMessage('update-product'));
         }
         //
 
@@ -99,9 +99,9 @@ class ProductsController extends Controller
      */
     public function destroy(Request $request,$id)
     {
-        if($request->user()->cannot('DELETE_PRODUCT',Role::class))
+        if($request->user()->cannot('delete-product',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('DELETE_PRODUCT'));
+            return back()->with('fail',$this->permissionDeniedMessage('delete-product'));
         }
         //
 

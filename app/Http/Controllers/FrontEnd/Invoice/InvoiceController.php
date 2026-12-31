@@ -33,9 +33,9 @@ class InvoiceController extends Controller
     }
     public function index(Request $request)
     {
-        if($request->user()->cannot('VIEW_MY_INVOICE',Role::class))
+        if($request->user()->cannot('view-my-invoice',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('VIEW_MY_INVOICE'));
+            return back()->with('fail',$this->permissionDeniedMessage('view-my-invoice'));
         }
         //
 
@@ -48,7 +48,7 @@ class InvoiceController extends Controller
         ->limit(25)
         ->get(['company_id','advice_notes.advice_note_id','companyName','advice_note_deadline','invoice_type',
         'advice_note_status','registrationID',
-        'control_number','balance','total_amount','currency','amount_paid']);
+        'advice_note_description','event_name','control_number','balance','total_vat_amount','total_amount','currency','amount_paid']);
         // get all advice note generated in the system.
 
         return view('FrontEnd.Invoices.customer_invoices',compact('advice_note')); // return on fair advice note with data
@@ -62,9 +62,9 @@ class InvoiceController extends Controller
      */
     public function store(Request $request)
     {
-        if($request->user()->cannot('CREATE_MY_INVOICE',Role::class))
+        if($request->user()->cannot('create-my-invoice',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('CREATE_MY_INVOICE'));
+            return back()->with('fail',$this->permissionDeniedMessage('create-my-invoice'));
         }
         //
 
@@ -77,6 +77,7 @@ class InvoiceController extends Controller
         $adviceNote="INV-00".date('y')."-".random_int(5000,9999)."-".random_int(1000,4999); //invoice id created here
         advice_notes::create([
             'advice_note_id'=>$adviceNote,
+            'vat'=>(int) DefaultSettings::vatEnabled(),
             'user_id'=>Auth::user()->user_uuid,
             'company_id'=>$request->company_id,
             'advice_note_status'=>'GENERATED', // advice note status
@@ -117,9 +118,9 @@ class InvoiceController extends Controller
      */
     public function show(Request $request,$id)
     {
-        if($request->user()->cannot('VIEW_MY_INVOICE',Role::class))
+        if($request->user()->cannot('view-my-invoice',Role::class))
         {
-            return response()->json(['status'=>2,'fail'=>$this->permissionDeniedMessage('VIEW_MY_INVOICE')]);
+            return response()->json(['status'=>2,'fail'=>$this->permissionDeniedMessage('view-my-invoice')]);
         }
         //
         $inv = advice_notes::leftJoin('companies', 'companies.companyID', '=', 'advice_notes.company_id')
@@ -141,7 +142,7 @@ class InvoiceController extends Controller
             ->get([
                 'advice_notes.advice_note_id', 'companyName', 'advice_note_created_at', 'companyAddress', 'companyLocation',
                 'companyPhone', 'personalPhone', 'first_name', 'last_name', 'companyEmail', 'roles.name', 'advice_note_deadline', 'advice_note_description', 'tinNo', 'users.user_signature', 'registrationNo', 'advice_note_status',
-                'event_name', 'event_descriptions', 'vat', 'total_amount', 'currency', 'advice_notes.control_number',
+                'event_name', 'event_descriptions', 'vat', 'total_vat_amount', 'total_amount', 'currency', 'advice_notes.control_number',
                 'rejection_comment', 'total_amount', 'account_type', 'discount', 'discount_reasons', 'discount_attachment', 'initially_assessed_by',
                 'finally_assessed_by', 'rejection_reasons', 'balance', 'amount_paid', 'change_currency', 'new_deadline', 'sp_invoice_no'
             ]);
@@ -198,21 +199,18 @@ class InvoiceController extends Controller
      */
     public function update(Request $request, $id)
     {
-        if($request->user()->cannot('VIEW_MY_INVOICE',Role::class))
+        if($request->user()->cannot('update-my-invoice',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('VIEW_MY_INVOICE'));
+            return back()->with('fail',$this->permissionDeniedMessage('update-my-invoice'));
         }
         //
 
-        if($request->vat=='on'){ $vat_status=0.18; }
-        else { $vat_status=Null; }
 
         try {
             $adviceNote=advice_notes::find($id);
            $adviceNote->update([
             'advice_note_description'=>$request->description,
             'advice_note_deadline'=>$request->deadline_date,
-            'vat'=>$vat_status,
             'advice_note_status'=>'PENDING'
         ]);
 
@@ -237,9 +235,9 @@ class InvoiceController extends Controller
      */
     public function destroy(Request $request,$id)
     {
-        if($request->user()->cannot('DELETE_MY_INVOICE',Role::class))
+        if($request->user()->cannot('delete-my-invoice',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('DELETE_MY_INVOICE'));
+            return back()->with('fail',$this->permissionDeniedMessage('delete-my-invoice'));
         }
 
         try {

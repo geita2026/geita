@@ -10,15 +10,17 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         Role::findOrCreate('Super Admin', 'web');
-        Role::findOrCreate('Customer', 'web');
+        $customer = Role::findOrCreate('Customer', 'web');
 
         $this->call([
             CountrySeeder::class,
             CompanySectorSeeder::class,
-            LevelOneMenusSeeder::class,
-            LevelTwoMenusSeeder::class,
-            BookingMenuPermissionsSeeder::class,
+            PermissionSeeder::class,
             SuperAdminSeeder::class,
         ]);
+
+        if ($customer->wasRecentlyCreated) {
+            $customer->givePermissionTo(['view-space-menu', 'view-booking-submenu']);
+        }
     }
 }

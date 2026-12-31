@@ -65,19 +65,19 @@
                                             <i class="icon-menu4"></i>
                                         </a>
                                         <ul class="dropdown-menu dropdown-menu-right">
-                                           @can('UPDATE_COMPANY_PROFILE')
+                                           @can('update-company')
                                         <li>
                                             <a href="{{ route('companies.edit',['company'=>$item->companyID]) }}" class=" text-primary"><i class=" icon-pencil7"></i> Edit Company</a>
                                         </li>
                                            @endcan
 
-                                           @can('PREVIEW_COMPANY')
+                                           @can('preview-company')
                                             <li>
                                                 <a  href="{{ route('reports.edit',['report'=>$item->companyID]) }}" class=" text-purple"><i class="icon-bin"></i> Preview Company</a>
                                             </li>
                                             @endcan
 
-                                            @can('DELETE_COMPANY')
+                                            @can('delete-company')
                                             <li>
                                                 <a  data-toggle="modal" data-target="#delete_company{{ $item->companyID }}" class=" text-danger"><i class="icon-bin"></i> Delete Company</a>
                                             </li>

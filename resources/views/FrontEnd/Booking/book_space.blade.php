@@ -1,3 +1,4 @@
+@php $vatEnabled = \App\Models\setting\DefaultSettings::vatEnabled(); @endphp
 <x-app-layout>
     <title>{{ env('APP_NAME') }} | Booking</title>
     {{-- contents on dashboards --}}
@@ -296,7 +297,7 @@
                         <tr><td>SPACE CATEGORY </td><td class=" text-uppercase">{{ $item->category_name }}</td></tr>
                         <tr><td>SPACE SIZE </td><td class=" text-right">{{ number_format($item->pavilion_size,2) }} Unit or M<sup>2</sup></td></tr>
                         <tr><td>COST PER  1 M<sup>2</sup> </td><td class=" text-right">{{ number_format($item->cost_one_msq,2) }} {{ $item->type_of_currency }}</td></tr>
-                        <tr><td>EXPECTED COST (VAT Exclusive) </td><td class=" text-right">{{ number_format($item->cost_one_msq*$item->pavilion_size,2) }} {{ $item->type_of_currency }}</td></tr>
+                        <tr><td>EXPECTED COST{{ $vatEnabled ? ' (VAT Exclusive)' : '' }} </td><td class=" text-right">{{ number_format($item->cost_one_msq*$item->pavilion_size,2) }} {{ $item->type_of_currency }}</td></tr>
                         </p>
 
                     </tbody>

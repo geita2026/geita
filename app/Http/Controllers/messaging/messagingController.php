@@ -22,8 +22,8 @@ class messagingController extends Controller
      */
     public function index(Request $request)
     {
-        if ($request->user()->cannot('VIEW_MESSAGING_SUBMENU', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('VIEW_MESSAGING_SUBMENU'));
+        if ($request->user()->cannot('view-messaging-submenu', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('view-messaging-submenu'));
         }
         $draft_messages = CreatedEmails::get();
         $sectors = sectors::orderBy('sectorName', 'ASC')->get();
@@ -39,8 +39,8 @@ class messagingController extends Controller
      */
     public function destroy(Request $request, $id)
     {
-        if ($request->user()->cannot('DELETE_MESSAGING', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('DELETE_MESSAGING'));
+        if ($request->user()->cannot('delete-messaging', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('delete-messaging'));
         }
         try {
             $email = CreatedEmails::get()->where('email_status', 0);

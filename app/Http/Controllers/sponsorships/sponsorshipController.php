@@ -29,8 +29,8 @@ class sponsorshipController extends Controller
     public function index(Request $request)
     {
         try {
-            if ($request->user()->cannot('MANAGE_SPONSORSHIP', Role::class)) {
-                return back()->with('fail', $this->permissionDeniedMessage('MANAGE_SPONSORSHIP'));
+            if ($request->user()->cannot('view-sponsorship-package-submenu', Role::class)) {
+                return back()->with('fail', $this->permissionDeniedMessage('view-sponsorship-package-submenu'));
             }
             $gfs_code = Income::get();
 
@@ -63,8 +63,8 @@ class sponsorshipController extends Controller
     public function create(Request $request)
     {
         try {
-            if ($request->user()->cannot('MANAGE_SPONSORSHIP', Role::class)) {
-                return back()->with('fail', $this->permissionDeniedMessage('MANAGE_SPONSORSHIP'));
+            if ($request->user()->cannot('create-sponsorship-package', Role::class)) {
+                return back()->with('fail', $this->permissionDeniedMessage('create-sponsorship-package'));
             }
             $packageGroups = PackageGroup::get(['packageGroupId', 'packageGroupName']);
             return view('sponsorship.create-sponsorship', compact('packageGroups'));
@@ -82,8 +82,8 @@ class sponsorshipController extends Controller
     public function store(Request $request)
     {
         try {
-            if ($request->user()->cannot('MANAGE_SPONSORSHIP', Role::class)) {
-                return back()->with('fail', $this->permissionDeniedMessage('MANAGE_SPONSORSHIP'));
+            if ($request->user()->cannot('create-sponsorship-package', Role::class)) {
+                return back()->with('fail', $this->permissionDeniedMessage('create-sponsorship-package'));
             }
             //
             $validator = Validator::make($request->all(), [
@@ -118,8 +118,8 @@ class sponsorshipController extends Controller
     public function show(Request $request, $id)
     {
         try {
-            if ($request->user()->cannot('MANAGE_SPONSORSHIP', Role::class)) {
-                return back()->with('fail', $this->permissionDeniedMessage('MANAGE_SPONSORSHIP'));
+            if ($request->user()->cannot('view-sponsorship-package', Role::class)) {
+                return back()->with('fail', $this->permissionDeniedMessage('view-sponsorship-package'));
             }
             $packages = sponsorship_packages::where('package_id', $id)->get();
             $contents = sponsorship_package_contents::leftJoin('sponsorship_benefits', 'sponsorship_package_contents.benefitId', '=', 'sponsorship_benefits.benefitId')
@@ -146,8 +146,8 @@ class sponsorshipController extends Controller
     public function update(Request $request, $id)
     {
         try {
-            if ($request->user()->cannot('MANAGE_SPONSORSHIP', Role::class)) {
-                return back()->with('fail', $this->permissionDeniedMessage('MANAGE_SPONSORSHIP'));
+            if ($request->user()->cannot('update-sponsorship-package', Role::class)) {
+                return back()->with('fail', $this->permissionDeniedMessage('update-sponsorship-package'));
             }
             $validator = Validator::make($request->all(), [
                 'package_name' => 'required',
@@ -184,8 +184,8 @@ class sponsorshipController extends Controller
     public function destroy(Request $request, $id)
     {
         try {
-            if ($request->user()->cannot('DELETE_SPONSORSHIP_PACKAGE', Role::class)) {
-                return back()->with('fail', $this->permissionDeniedMessage('DELETE_SPONSORSHIP_PACKAGE'));
+            if ($request->user()->cannot('delete-sponsorship-package', Role::class)) {
+                return back()->with('fail', $this->permissionDeniedMessage('delete-sponsorship-package'));
             }
             sponsorship_packages::find($id)->delete();
             return back()->with('success', config('Messages.200'));

@@ -29,9 +29,9 @@ class resendPasswordController extends Controller
      */
     public function edit(Request $request,$id)
     {
-        if($request->user()->cannot('RESEND_PASSWORD',User::class))
+        if($request->user()->cannot('resend-password',User::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('RESEND_PASSWORD'));
+            return back()->with('fail',$this->permissionDeniedMessage('resend-password'));
         }
 
         $password=str::random(8);
@@ -72,9 +72,9 @@ class resendPasswordController extends Controller
     }
 
     public function update(Request $request,$id){
-        if($request->user()->cannot('RESERT_PASSWORD',User::class))
+        if($request->user()->cannot('reset-password',User::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('RESERT_PASSWORD'));
+            return back()->with('fail',$this->permissionDeniedMessage('reset-password'));
         }
 
         try

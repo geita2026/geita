@@ -15,14 +15,10 @@ class DbManagementController extends Controller
      */
     public function __construct(){
 
-        $this->middleware('auth');
+        $this->middleware(['auth', 'can:manage-database']);
     }
     public function index(Request $request)
     {
-        if($request->user()->cannot('VIEW_PERMISSION_SUBMENU',Permission::class))
-        {
-            return back()->with('fail',$this->permissionDeniedMessage('VIEW_PERMISSION_SUBMENU'));
-        }
         try
         {
             $query='';

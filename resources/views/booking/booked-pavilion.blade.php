@@ -1,3 +1,4 @@
+@php $vatEnabled = \App\Models\setting\DefaultSettings::vatEnabled(); @endphp
 <x-app-layout>
     <title>{{ env('APP_NAME') }} | Booking</title>
    {{-- page header --}}
@@ -170,9 +171,10 @@
         @endforeach
            @if($i!=1)
            <tr>
-               <td colspan="3" class=" text-right"><h4>Total Cost (VAT Exclusive)</h4></td>
+               <td colspan="3" class=" text-right"><h4>Total Cost{{ $vatEnabled ? ' (VAT Exclusive)' : '' }}</h4></td>
                 <td class=" text-right"> <h4>{{ number_format( $subtotal+$service_subtotal) }} {{ $item->type_of_currency }}</h4></td>
                 <td>
+                   @can('create-invoice')
                    <form action="{{ route('adviceNotes.store') }}" method="POST">
                        @csrf
                     @foreach ($booked_pavilions as $item)
@@ -185,6 +187,7 @@
                         <button type=" submit" class=" btn btn-primary">Confirm Booking</button>
                     </div>
                    </form>
+                   @endcan
                  </form>
                 </td>
             </tr>

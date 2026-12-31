@@ -215,43 +215,26 @@
                             @endforeach
 
                             @php
-                                $vat = 0;
                                 $TotalSubCost = $spaceTotal + $service + $pavilionTotal;
-                                $vat = $TotalSubCost * 0.18;
+                                $vat = \App\Models\setting\DefaultSettings::vatAmount($TotalSubCost, \App\Models\setting\DefaultSettings::vatEnabled());
 
                                 $total = $TotalSubCost + $vat;
                             @endphp
 
                             <form action="{{ route('adviceNotes.store') }}" method="POST">
-                                <tr>
-                                    <td colspan="2">
-                                        <h6 class=" text-right">Value Added Tax (VAT) <i class="text-danger">Note; When
-                                                checked VAT is EXCLUSIVE</i></h6>
-                                    </td>
-                                    @if (Auth::user()->account_type == 2)
-                                        <td>
-                                            <input type="hidden" name="vat" value="1">
-                                            <input type="checkbox" checked class=" form-control" value="1"
-                                                title='VAT is mandatory' disabled>
-                                        </td>
-                                    @elseif (Auth::user()->account_type == 1)
-                                        <td>
-                                            <input type="checkbox" checked name="vat" class=" form-control"
-                                                value="1" title='VAT is mandatory'>
-                                        </td>
-                                    @endif
-                                    <td class=" text-right">
-
-                                        {{ number_format($vat, 2) }} {{ $serv->type_of_currency ?? '' }}
-                                    </td>
-                                </tr>
+                                @if ($vat > 0)
+                                    <tr>
+                                        <td colspan="3" class="text-right">VAT (18%)</td>
+                                        <td class="text-right">{{ number_format($vat, 2) }} {{ $serv->type_of_currency ?? '' }}</td>
+                                    </tr>
+                                @endif
 
                                 <tr class=" text-bold">
                                     <td colspan="3" class=" text-right">
                                         <h5>Grand Total Cost</h5>
                                     </td>
                                     <td class=" text-right text-bold">
-                                        <h5>{{ number_format($total, 2) }} <b id="vat"></b>
+                                        <h5>{{ number_format($total, 2) }}
                                             {{ session('currency') }}</h5>
                                     </td>
                                 </tr>
@@ -330,6 +313,7 @@
 
 
 
+                                        @can('create-invoice')
                                         {{-- confirming booking --}}
 
                                         <input type="hidden" name="company_data" value="company_data">
@@ -342,6 +326,7 @@
                                                 Booking</button>
                                         </div>
                                         {{-- confirm booking --}}
+                                        @endcan
                             </form>
 
                             </td>

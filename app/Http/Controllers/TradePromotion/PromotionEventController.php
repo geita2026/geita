@@ -19,8 +19,8 @@ class PromotionEventController extends Controller
      */
     public function index(Request $request)
     {
-        if ($request->user()->cannot('MANAGE_PROMOTION_EVENTS', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('MANAGE_PROMOTION_EVENTS'));
+        if ($request->user()->cannot('view-promotion-event-submenu', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('view-promotion-event-submenu'));
         }
         $promotionEvents = PromotionEvent::get(['eventId', 'eventTitle', 'startFrom', 'endTo', 'eventParticipants', 'eventDescription', 'eventPoster', 'eventStatus', 'registrationDeadline','eventNumber']);
         return view('TradePromotion.PromotionEvents', compact('promotionEvents'));
@@ -34,8 +34,8 @@ class PromotionEventController extends Controller
      */
     public function store(Request $request)
     {
-        if ($request->user()->cannot('MANAGE_PROMOTION_EVENT', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('MANAGE_PROMOTION_EVENT'));
+        if ($request->user()->cannot('create-promotion-event', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('create-promotion-event'));
         }
         $request->validate([
             'eventTitle' => 'required|max:200',
@@ -81,8 +81,8 @@ class PromotionEventController extends Controller
      */
     public function update(Request $request, $id)
     {
-        if ($request->user()->cannot('MANAGE_PROMOTION_EVENTS', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('MANAGE_PROMOTION_EVENTS'));
+        if ($request->user()->cannot('update-promotion-event', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('update-promotion-event'));
         }
 
         $request->validate([
@@ -133,8 +133,8 @@ class PromotionEventController extends Controller
      */
     public function destroy(Request $request, $id)
     {
-        if ($request->user()->cannot('DELETE_PROMOTION_EVENT', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('DELETE_PROMOTION_EVENT'));
+        if ($request->user()->cannot('delete-promotion-event', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('delete-promotion-event'));
         }
         try {
             $event = PromotionEvent::find($id);

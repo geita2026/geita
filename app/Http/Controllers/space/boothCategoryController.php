@@ -22,9 +22,9 @@ class boothCategoryController extends Controller
     public function index(Request $request)
     {
         try {
-            if($request->user()->cannot('MANAGE_SPACES',Role::class))
+            if($request->user()->cannot('view-booth-category-submenu',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('MANAGE_SPACES'));
+            return back()->with('fail',$this->permissionDeniedMessage('view-booth-category-submenu'));
         }
         //
         $boothCategories = booth_categories::orderByDesc('created_at')->get();
@@ -42,9 +42,9 @@ class boothCategoryController extends Controller
      */
     public function store(Request $request)
     {
-        if($request->user()->cannot('CREATE_BOOTH_CATEGORY',Role::class))
+        if($request->user()->cannot('create-booth-category',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('CREATE_BOOTH_CATEGORY'));
+            return back()->with('fail',$this->permissionDeniedMessage('create-booth-category'));
         }
         //
         $request->validate([
@@ -78,9 +78,9 @@ class boothCategoryController extends Controller
      */
     public function update(Request $request, $id)
     {
-        if($request->user()->cannot('UPDATE_BOOTH_CATEGORY',Role::class))
+        if($request->user()->cannot('update-booth-category',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('UPDATE_BOOTH_CATEGORY'));
+            return back()->with('fail',$this->permissionDeniedMessage('update-booth-category'));
         }
         //
         $request->validate([
@@ -125,9 +125,9 @@ class boothCategoryController extends Controller
      */
     public function destroy(Request $request,$id)
     {
-        if($request->user()->cannot('DELETE_BOOTH_CATEGORY',Role::class))
+        if($request->user()->cannot('delete-booth-category',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('DELETE_BOOTH_CATEGORY'));
+            return back()->with('fail',$this->permissionDeniedMessage('delete-booth-category'));
         }
         //
            try {

@@ -34,7 +34,7 @@
                 @endif
                 {{-- end errors --}}
 
-                @can('CREATE_ADDITIONAL_SERVICE')
+                @can('create-additional-service')
                     <div class="form-group text-right">
                         <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#service"
                             aria-haspopup="dialog">
@@ -328,7 +328,7 @@
     </div>
     <!-- /dashboard content -->
 
-    @can('CREATE_ADDITIONAL_SERVICE')
+    @can('create-additional-service')
         @php
             $serviceErrors = $errors->newService;
             $yesNo = ['0' => 'No', '1' => 'Yes'];

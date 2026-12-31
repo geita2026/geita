@@ -28,8 +28,8 @@ class CompanyRegistrationController extends Controller
     public function myCompanyList(Request $request)
     {
         try {
-            if ($request->user()->cannot('CREATE_COMPANY', Role::class)) {
-                return back()->with('fail', $this->permissionDeniedMessage('CREATE_COMPANY'));
+            if ($request->user()->cannot('view-company-submenu', Role::class)) {
+                return back()->with('fail', $this->permissionDeniedMessage('view-company-submenu'));
             }
             $myCompanies = CompanyAdmin::leftJoin('companies', 'company_admins.companyId', '=', 'companies.companyID')
                 ->where('adminId', Auth::user()->user_uuid)
@@ -52,8 +52,9 @@ class CompanyRegistrationController extends Controller
     {
         try {
 
-            if ($request->user()->cannot('CREATE_COMPANY', Role::class)) {
-                return back()->with('fail', $this->permissionDeniedMessage('CREATE_COMPANY'));
+            $ability = ($request->TSRN || $request->TIN) ? 'create-company' : 'view-company';
+            if ($request->user()->cannot($ability, Role::class)) {
+                return back()->with('fail', $this->permissionDeniedMessage($ability));
             }
             if ($request->TSRN) {
                 $localCompany = companies::where('registrationID', $request->TSRN)->first();
@@ -141,8 +142,8 @@ class CompanyRegistrationController extends Controller
     {
 
         try {
-            if ($request->user()->cannot('CREATE_COMPANY', Role::class)) {
-                return back()->with('fail', $this->permissionDeniedMessage('CREATE_COMPANY'));
+            if ($request->user()->cannot('create-company', Role::class)) {
+                return back()->with('fail', $this->permissionDeniedMessage('create-company'));
             }
             $validator = Validator::make($request->all(), [
                 'TIN' => 'nullable',
@@ -317,6 +318,7 @@ class CompanyRegistrationController extends Controller
 
     public function UpdateCompanyFromTRA(Request $request)
     {
+        $this->authorize('update-company');
         try {
             $company = companies::where('tinNo', $request->TIN)->where('status', 1)->first();
             $response = Http::withToken(config('global.MARKET_INFO_TOKEN'))->post(config('global.MARKET_INFO_BASE_URL') . 'tra_info', [

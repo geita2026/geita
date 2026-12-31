@@ -21,9 +21,9 @@ class facialNameGroupController extends Controller
 
     public function index(Request $request)
     {
-        if($request->user()->cannot('VIEW_FACIAL_NAME_GROUP_SUBMENU',Permission::class))
+        if($request->user()->cannot('view-facial-name-group-submenu',Permission::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('VIEW_FACIAL_NAME_GROUP_SUBMENU'));
+            return back()->with('fail',$this->permissionDeniedMessage('view-facial-name-group-submenu'));
         }
 
         $groups=FacialNameGroup::get();
@@ -38,9 +38,9 @@ class facialNameGroupController extends Controller
      */
     public function store(Request $request)
     {
-        if($request->user()->cannot('CREATE_FACIAL_NAME_GROUP',Permission::class))
+        if($request->user()->cannot('create-facial-name-group',Permission::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('CREATE_FACIAL_NAME_GROUP'));
+            return back()->with('fail',$this->permissionDeniedMessage('create-facial-name-group'));
         }
         //
         try {
@@ -71,9 +71,9 @@ class facialNameGroupController extends Controller
      */
     public function update(Request $request, $id)
     {
-        if($request->user()->cannot('UPDATE_FACIAL_NAME_GROUP',Permission::class))
+        if($request->user()->cannot('update-facial-name-group',Permission::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('UPDATE_FACIAL_NAME_GROUP'));
+            return back()->with('fail',$this->permissionDeniedMessage('update-facial-name-group'));
         }
 
         try {
@@ -102,9 +102,9 @@ class facialNameGroupController extends Controller
      */
     public function destroy(Request $request,$id)
     {
-        if($request->user()->cannot('DELETE_FACIAL_NAME_GROUP',Permission::class))
+        if($request->user()->cannot('delete-facial-name-group',Permission::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('DELETE_FACIAL_NAME_GROUP'));
+            return back()->with('fail',$this->permissionDeniedMessage('delete-facial-name-group'));
         }
         try {
             $group=FacialNameGroup::find($id);

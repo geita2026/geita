@@ -44,8 +44,8 @@ class BadgesController extends Controller
         //     'member_image'=>$path,
         //    ]);
         // }
-        if ($request->user()->cannot('VIEW_BADGES_LIST', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('VIEW_BADGES_LIST'));
+        if ($request->user()->cannot('view-exhibitor-badge-submenu', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('view-exhibitor-badge-submenu'));
         }
         $companies = companies::orderBy('registrationDate', 'DESC')->where('status', 1)->paginate(config('global.DATA_LIMIT'), ['companyID', 'companyName', 'companyEmail', 'companyPhone', 'registrationID']);
         if (Auth::user()->account_type == 2) {
@@ -64,8 +64,8 @@ class BadgesController extends Controller
      */
     public function create(Request $request)
     {
-        if ($request->user()->cannot('CREATE_EXHIBITORS_BADGES', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('CREATE_EXHIBITORS_BADGES'));
+        if ($request->user()->cannot('create-exhibitors-badges', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('create-exhibitors-badges'));
         }
 
         $exhibitors = exhibitors::leftJoin('companies', 'exhibitors.exhibitor_id', 'companies.companyID')
@@ -83,8 +83,8 @@ class BadgesController extends Controller
     public function store(Request $request)
     {
         try {
-            if ($request->user()->cannot('CREATE_MEMBER_BADGES', Role::class)) {
-                return response()->json(['status' => 2, 'fail' => $this->permissionDeniedMessage('CREATE_MEMBER_BADGES')]);
+            if ($request->user()->cannot('create-member-badges', Role::class)) {
+                return response()->json(['status' => 2, 'fail' => $this->permissionDeniedMessage('create-member-badges')]);
             }
 
             $validator = Validator::make($request->all(), [
@@ -169,8 +169,8 @@ class BadgesController extends Controller
      */
     public function show(Request $request, $id)
     {
-        if ($request->user()->cannot('VIEW_MEMBER_BADGES', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('VIEW_MEMBER_BADGES'));
+        if ($request->user()->cannot('view-member-badges', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('view-member-badges'));
         }
 
         $events = events::get('event_id', $id); // return all active events
@@ -188,8 +188,8 @@ class BadgesController extends Controller
      */
     public function edit(Request $request, $id)
     {
-        if ($request->user()->cannot('VIEW_MEMBER_BADGES', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('VIEW_MEMBER_BADGES'));
+        if ($request->user()->cannot('view-member-badges', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('view-member-badges'));
         }
         session(['companyID' => $id]);
         $status = $this->BadgeChecking($id); // Check Badge Availability
@@ -243,8 +243,8 @@ class BadgesController extends Controller
     public function update(Request $request, $id)
     {
         if ($request->source == 1) {
-            if ($request->user()->cannot('BLOCK_EXHIBITOR_BADGE', Role::class)) {
-                return back()->with('fail', $this->permissionDeniedMessage('BLOCK_EXHIBITOR_BADGE'));
+            if ($request->user()->cannot('block-exhibitor-badge', Role::class)) {
+                return back()->with('fail', $this->permissionDeniedMessage('block-exhibitor-badge'));
             }
             $member = CompanyMember::find($id);
             if (!$member) return back()->with('fail', config('Messages.404'));
@@ -253,8 +253,8 @@ class BadgesController extends Controller
         }
 
         if ($request->source == 2) {
-            if ($request->user()->cannot('UN_BLOCK_MEMBER_BADGES', Role::class)) {
-                return back()->with('fail', $this->permissionDeniedMessage('UN_BLOCK_MEMBER_BADGES'));
+            if ($request->user()->cannot('unblock-member-badges', Role::class)) {
+                return back()->with('fail', $this->permissionDeniedMessage('unblock-member-badges'));
             }
             $member = CompanyMember::find($id);
             if (!$member) return back()->with('fail', config('Messages.404'));
@@ -262,6 +262,7 @@ class BadgesController extends Controller
             return back()->with('success', 'Member badges unblocked successfully!');
         }
 
+        $this->authorize('update-member-badges');
         $validator = Validator::make($request->all(), [
             'first_name' => 'required',
             'last_name' => 'required',
@@ -348,8 +349,8 @@ class BadgesController extends Controller
      */
     public function destroy(Request $request, $id)
     {
-        if ($request->user()->cannot('DELETE_EXHIBITOR_BADGE', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('DELETE_EXHIBITOR_BADGE'));
+        if ($request->user()->cannot('delete-exhibitor-badge', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('delete-exhibitor-badge'));
         }
 
         try {

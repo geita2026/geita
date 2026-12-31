@@ -19,7 +19,9 @@
 
     <!-- Content area -->
     @php
-        $canCancelInvoices = Auth::user()->can('CANCEL_INVOICES', \Spatie\Permission\Models\Role::class);
+        $canViewInvoice = Auth::user()->can('view-invoice');
+        $canDownloadInvoice = Auth::user()->can('download-invoice');
+        $canCancelInvoices = Auth::user()->can('cancel-invoice', \Spatie\Permission\Models\Role::class);
     @endphp
     <div class="content">
         <div class="panel panel-white">
@@ -30,9 +32,11 @@
 
                     </div>
                     <div class=" col-md-12 form-group">
+                        @can('view-invoice')
                         <select id="search-select" name="search" class=" form-control"
                             onchange="location = this.value;">
                         </select>
+                        @endcan
                     </div>
 
                     <div class=" form-group col-md-12">
@@ -52,15 +56,16 @@
                             <tbody>
                                 @foreach ($advice_note as $item)
                                     <tr>
-                                        <td><a href="{{ route('adviceNotes.show', ['adviceNote' => $item->advice_note_id]) }}"
-                                                class=" text-bold"
-                                                title="Click here to view {{ $item->advice_note_id }} Advice Note details">{{ $item->advice_note_id }}</a>
+                                        <td>
+                                            @if ($canViewInvoice)
+                                                <a href="{{ route('adviceNotes.show', ['adviceNote' => $item->advice_note_id]) }}">{{ $item->advice_note_id }}</a>
+                                            @else
+                                                {{ $item->advice_note_id }}
+                                            @endif
                                         </td>
                                         <td>{{ $item->companyName }}</td>
                                         <td class=" text-center"
                                             title="Generation Date: {{ date('M d, Y', strtotime($item->advice_note_created_at)) }}. Expire Date: {{ date('M d, Y', strtotime($item->advice_note_deadline)) }}">
-                                            <a
-                                                href="{{ route('adviceNotes.show', ['adviceNote' => $item->advice_note_id]) }}">
                                                 @if ($item->sp_invoice_no == null)
                                                     <i class="text-brown-300"> Not Requested </i>
                                                 @elseif ($item->control_number == null)
@@ -68,7 +73,6 @@
                                                 @else
                                                     <b>{{ trim(strrev(chunk_split(strrev($item->control_number), 3))) }}</b>
                                                 @endif
-                                            </a>
                                         </td>
 
                                         <td class="text-center">
@@ -95,12 +99,14 @@
                                                     Actions <span class="caret" aria-hidden="true"></span>
                                                 </button>
                                                 <ul class="dropdown-menu dropdown-menu-right">
-                                                    <li>
-                                                        <a href="{{ route('adviceNotes.show', ['adviceNote' => $item->advice_note_id]) }}">
-                                                            <i class="icon-file-empty2" aria-hidden="true"></i> View Invoice
-                                                        </a>
-                                                    </li>
-                                                    @if ($item->isApproved())
+                                                    @if ($canViewInvoice)
+                                                        <li>
+                                                            <a href="{{ route('adviceNotes.show', ['adviceNote' => $item->advice_note_id]) }}">
+                                                                <i class="icon-file-empty2" aria-hidden="true"></i> View Invoice
+                                                            </a>
+                                                        </li>
+                                                    @endif
+                                                    @if ($canDownloadInvoice && $item->isApproved())
                                                         <li>
                                                             <a href="{{ route('download_invoice', ['id' => $item->advice_note_id]) }}">
                                                                 <i class="icon-download" aria-hidden="true"></i> Download Advice Note

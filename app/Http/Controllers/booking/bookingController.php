@@ -47,9 +47,8 @@ class bookingController extends Controller
 
     public function index(Request $request)
     {
-        if ($request->user()->cannot('VIEW_BOOKING_SUBMENU', Role::class)
-            && $request->user()->cannot('BOOK_SPACE', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('VIEW_BOOKING_SUBMENU'));
+        if ($request->user()->cannot('view-booking-submenu', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('view-booking-submenu'));
         }
         # $this->Vistors($ip = $request->ip()); # save new vistor
         $space_categories = space_categories::orderBy('category_name', 'ASC')
@@ -68,8 +67,8 @@ class bookingController extends Controller
      */
     public function create(Request $request)
     {
-        if ($request->user()->cannot('VIEW_BOOKING_SPACE_CATEGORIES', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('VIEW_BOOKING_SPACE_CATEGORIES'));
+        if ($request->user()->cannot('view-booking-space-categories', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('view-booking-space-categories'));
         }
         #
         $companies = companies::get(['companyID', 'companyName']);
@@ -95,8 +94,8 @@ class bookingController extends Controller
             return back()->with('fail','Application is currently not opened, please stay tuned for updates');
         }
        
-        if ($request->user()->cannot('BOOK_SPACE', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('BOOK_SPACE'));
+        if ($request->user()->cannot('book-space', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('book-space'));
         }
         #
        
@@ -272,8 +271,8 @@ class bookingController extends Controller
         if($this->checkApplicationStatus() == false){
             return back()->with('fail','Application is currently not opened, please stay tuned for updates');
         }
-        if ($request->user()->cannot('BOOK_SPACE', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('BOOK_SPACE'));
+        if ($request->user()->cannot('book-space', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('book-space'));
         }
         #
         session(['moduleNo' => 1]);
@@ -381,8 +380,8 @@ class bookingController extends Controller
         if($this->checkApplicationStatus() == false){
             return back()->with('fail','Application is currently not opened, please stay tuned for updates');
         }
-        if ($request->user()->cannot('BOOK_SPACE', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('BOOK_SPACE'));
+        if ($request->user()->cannot('book-space', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('book-space'));
         }
         #
         $booking = booked_pavilions::where('advice_note_id', Null)
@@ -473,8 +472,8 @@ class bookingController extends Controller
             return back()->with('fail','Application is currently not opened, please stay tuned for updates');
         }
         try {
-            if ($request->user()->cannot('CANCEL_BOOKING', Role::class)) {
-                return back()->with('fail', $this->permissionDeniedMessage('CANCEL_BOOKING'));
+            if ($request->user()->cannot('cancel-booking', Role::class)) {
+                return back()->with('fail', $this->permissionDeniedMessage('cancel-booking'));
             }
 
             $space = booked_pavilions::find($id);
@@ -562,8 +561,8 @@ class bookingController extends Controller
 
     public function pendingBooking(Request $request)
     {
-        if ($request->user()->cannot('VIEW_PENDING_BOOKING', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('VIEW_PENDING_BOOKING'));
+        if ($request->user()->cannot('view-pending-booking', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('view-pending-booking'));
         }
         $bookedBooths = booked_pavilions::leftJoin('booths', 'booths.boothID', '=', 'booked_pavilions.pavilionID')
             ->leftJoin('pavilions', 'booked_pavilions.pavilionID', '=', 'pavilions.pavilionID')

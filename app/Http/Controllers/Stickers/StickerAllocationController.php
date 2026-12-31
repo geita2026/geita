@@ -31,8 +31,8 @@ class StickerAllocationController extends Controller
      */
     public function store(Request $request)
     {
-        if ($request->user()->cannot('ALLOCATE_STICKERS', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('ALLOCATE_STICKERS'));
+        if ($request->user()->cannot('allocate-stickers', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('allocate-stickers'));
         }
         $request->validate([
             'attachment' => 'mimes:png,jpg,jpeg,pdf'

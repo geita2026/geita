@@ -17,9 +17,9 @@ class SpacesApiController extends Controller
      */
     public function index(Request $request)
     {
-        if($request->user()->cannot('VIEW_ALL_COMPANIES',Role::class))
+        if($request->user()->cannot('view-all-companies',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('VIEW_ALL_COMPANIES'));
+            return back()->with('fail',$this->permissionDeniedMessage('view-all-companies'));
         }
         try {
 

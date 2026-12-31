@@ -70,7 +70,7 @@
                                 </li>
 
 
-                                   @can('DELETE_ADVICE_NOTE')
+                                   @can('cancel-invoice')
                                     <li>
                                         <a  data-toggle="modal" data-target="#deleteAdviceNote{{ $item->advice_note_id }}" class=" text-danger"><i class="icon-bin"></i> Delete Advice Note</a>
                                     </li>
@@ -194,35 +194,16 @@
 
 						<div class="table-responsive">
 						    <table class="table table-lg">
-						        <thead>
-						            <tr>
-						                <th>Description</th>
-						                <th class="col-sm-1">Rates</th>
-						                <th class="col-sm-1">Units</th>
-						                <th class="col-sm-1">Total</th>
-						            </tr>
-						        </thead>
-						        <tbody>
-						            <tr>
-						                <td>
-						                	<h6 class="no-margin">Space Fee</h6>
-						                	<span class="text-muted">Booked space (KLM-001, KLM-006)</span>
-					                	</td>
-						                <td> 1,000 USD</td>
-						                <td>9</td>
-						                <td><span class="text-semibold">9,000 USD</span></td>
-						            </tr>
-						            <tr>
-						                <td>
-						                	<h6 class="no-margin">Exhibition Badges</h6>
-						                	<span class="text-muted"> Special badges for all exhibitors</span>
-					                	</td>
-						                <td>0.00 USD</td>
-						                <td>2</td>
-						                <td><span class="text-semibold">0.00 USD</span></td>
-						            </tr>
-						        </tbody>
-						    </table>
+                                <thead>
+                                    <tr><th>Description</th><th class="text-right">Subtotal</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>{{ $item->advice_note_description ?: $item->event_name }}</td>
+                                        <td class="text-right">{{ number_format($item->total_amount - $item->total_vat_amount, 2) }} {{ $item->currency }}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
 						</div>
 
 						<div class="panel-body">
@@ -251,15 +232,17 @@
 												<tbody>
 													<tr>
 														<th>Subtotal:</th>
-														<td class="text-right">9,000 USD</td>
+														<td class="text-right">{{ number_format($item->total_amount - $item->total_vat_amount, 2) }} {{ $item->currency }}</td>
 													</tr>
-													<tr>
-														<th>VAT: <span class="text-regular">(18%)</span></th>
-														<td class="text-right">122.6 USD</td>
-													</tr>
+													@if ($item->total_vat_amount > 0)
+														<tr>
+															<th>VAT (18%)</th>
+															<td class="text-right">{{ number_format($item->total_vat_amount, 2) }} {{ $item->currency }}</td>
+														</tr>
+													@endif
 													<tr>
 														<th>Total:</th>
-														<td class="text-right text-primary"><h5 class="text-semibold">9,122.6 USD</h5></td>
+														<td class="text-right text-primary"><h5 class="text-semibold">{{ number_format($item->total_amount, 2) }} {{ $item->currency }}</h5></td>
 													</tr>
 												</tbody>
 											</table>

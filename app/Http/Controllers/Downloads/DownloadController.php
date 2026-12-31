@@ -23,9 +23,9 @@ class DownloadController extends Controller
     }
 
     function ExportCompanies(Request $request){
-        if($request->user()->cannot('EXPORT_ALL_COMPANIES',Role::class))
+        if($request->user()->cannot('export-all-companies',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('EXPORT_ALL_COMPANIES'));
+            return back()->with('fail',$this->permissionDeniedMessage('export-all-companies'));
         }
         return Excel::download(new companyExport, 'companies.xlsx');
 
@@ -52,7 +52,7 @@ class DownloadController extends Controller
             'advice_notes.advice_note_id','companyName','advice_note_created_at','companyAddress','companyLocation',
             'companyPhone','personalPhone','first_name','last_name','companyEmail','roles.name','advice_note_deadline'
             ,'advice_note_description','tinNo','users.user_signature','registrationNo','advice_note_status',
-            'event_name','event_descriptions','vat','total_amount','currency','control_number',
+            'event_name','event_descriptions','vat', 'total_vat_amount','total_amount','currency','control_number',
             'balance','amount_paid','account_type','registrationID','sp_invoice_no'
             ]);
         //end
@@ -102,9 +102,9 @@ class DownloadController extends Controller
 
     // download collection reports
     function ExportCollectionReport(Request $request){
-        if($request->user()->cannot('DOWNLOAD_COLLECTION_REPORT',Role::class))
+        if($request->user()->cannot('download-collection-report',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('DOWNLOAD_COLLECTION_REPORT'));
+            return back()->with('fail',$this->permissionDeniedMessage('download-collection-report'));
         }
             $from_date=session('from_date');
             $to_date=session('to_date');
@@ -132,9 +132,9 @@ class DownloadController extends Controller
 
     #Space Booking Reprot
     function ExportSpaceReport(Request $request){
-        if($request->user()->cannot('EXPORT_SPACE_REPORT',Role::class))
+        if($request->user()->cannot('export-space-report',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('EXPORT_SPACE_REPORT'));
+            return back()->with('fail',$this->permissionDeniedMessage('export-space-report'));
         }
     }
     #Space Booking

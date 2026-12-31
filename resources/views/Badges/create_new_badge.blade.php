@@ -34,7 +34,7 @@
                 @include('Badges.BadgeLayouts.BadgeUploadLogic')
                 {{-- END UPLOAD LOGICS --}}
 
-               @can('SEARCH_BADGES')
+               @can('search-badges')
                     <div class=" form-group">
                     <form action="{{ route('exhibitors_list.edit',['exhibitors_list'=>session('companyID')]) }}" method="POST">
                         @csrf
@@ -142,7 +142,7 @@
                                                         </a>
                                                     </li>
                                                     @if ($item->badge_status == 'UNPRINTED')
-                                                        @can('UPDATE_MEMBER_BADGES')
+                                                        @can('update-member-badges')
                                                             @if (Auth::user()->account_type == 1 || $item->badge_status == 'UNPRINTED')
                                                                 <li>
                                                                     <a data-toggle="modal"
@@ -152,7 +152,7 @@
                                                                 </li>
                                                             @endif
                                                         @endcan
-                                                        @can('DELETE_EXHIBITOR_BADGE')
+                                                        @can('delete-exhibitor-badge')
                                                             @if (Auth::user()->account_type == 1 || $item->badge_status == 'UNPRINTED')
                                                                 <li>
                                                                     <a data-toggle="modal"
@@ -162,7 +162,7 @@
                                                                 </li>
                                                             @endif
                                                         @endcan
-                                                        @can('BLOCK_EXHIBITOR_BADGE')
+                                                        @can('block-exhibitor-badge')
                                                             <li>
                                                                 <a data-toggle="modal"
                                                                     data-target="#Block{{ $item->member_id }}"
@@ -171,7 +171,7 @@
                                                             </li>
                                                         @endcan
                                                     @else
-                                                        @can('UN_BLOCK_MEMBER_BADGES')
+                                                        @can('unblock-member-badges')
                                                             <li>
                                                                 <a data-toggle="modal"
                                                                     data-target="#UnBlock{{ $item->member_id }}"
@@ -179,7 +179,7 @@
                                                                         class=" icon-user-check"></i></a>
                                                             </li>
 
-                                                            @can('REVERT_BADGES')
+                                                            @can('revert-badges')
                                                                 <li>
                                                                     <a data-toggle="modal"
                                                                         data-target="#edit_member{{ $item->member_id }}"

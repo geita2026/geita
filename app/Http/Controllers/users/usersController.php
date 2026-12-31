@@ -27,9 +27,9 @@ class usersController extends Controller
     }
     public function index(Request $request)
     {
-        if($request->user()->cannot('VIEW_USER_SUBMENU',User::class))
+        if($request->user()->cannot('view-user-submenu',User::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('VIEW_USER_SUBMENU'));
+            return back()->with('fail',$this->permissionDeniedMessage('view-user-submenu'));
         }
 
         $query = User::leftJoin('roles', 'users.role', '=', 'roles.id');
@@ -77,9 +77,9 @@ class usersController extends Controller
      */
     public function create(Request $request)
     {
-        if($request->user()->cannot('CREATE_USER',User::class))
+        if($request->user()->cannot('create-user',User::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('CREATE_USER'));
+            return back()->with('fail',$this->permissionDeniedMessage('create-user'));
         }
         $roles=DB::table('roles')->get();
         return view('users.add_user',compact('roles'));
@@ -93,9 +93,9 @@ class usersController extends Controller
      */
     public function store(Request $request)
     {
-        if($request->user()->cannot('CREATE_USER',User::class))
+        if($request->user()->cannot('create-user',User::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('CREATE_USER'));
+            return back()->with('fail',$this->permissionDeniedMessage('create-user'));
         }
 
         #validating user inputs
@@ -182,9 +182,9 @@ class usersController extends Controller
     public function show(Request $request,$id)
     {
         //
-        if($request->user()->cannot('VIEW_USER_SUBMENU',User::class))
+        if($request->user()->cannot('view-user-submenu',User::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('VIEW_USER_SUBMENU'));
+            return back()->with('fail',$this->permissionDeniedMessage('view-user-submenu'));
         }
         else
         {
@@ -200,9 +200,9 @@ class usersController extends Controller
      */
     public function edit(Request $request, $id)
     {
-        if($request->user()->cannot('UPDATE_USER',User::class))
+        if($request->user()->cannot('update-user',User::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('UPDATE_USER'));
+            return back()->with('fail',$this->permissionDeniedMessage('update-user'));
         }
         // return $id;
         // $users=DB::table('users')->leftJoin('roles','users.role','=','roles.id')->where('user_uuid',$id)->get();
@@ -219,9 +219,9 @@ class usersController extends Controller
      */
     public function update(Request $request, $id)
     {
-        if($request->user()->cannot('UPDATE_USER',User::class))
+        if($request->user()->cannot('update-user',User::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('UPDATE_USER'));
+            return back()->with('fail',$this->permissionDeniedMessage('update-user'));
         }
         #validating user inputs
         $request->validate([
@@ -277,9 +277,9 @@ class usersController extends Controller
      */
     public function destroy(Request $request,$id)
     {
-        if($request->user()->cannot('DELETE_USER',User::class))
+        if($request->user()->cannot('delete-user',User::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('DELETE_USER'));
+            return back()->with('fail',$this->permissionDeniedMessage('delete-user'));
         }
 
         #------- DISABLE ACCOUNT -----#

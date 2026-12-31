@@ -5,7 +5,6 @@ namespace App\Http\Controllers\controls;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Spatie\Permission\Contracts\Role;
-use Illuminate\Support\Facades\DB;
 
 class rolesPermissionsController extends Controller
 {
@@ -20,14 +19,11 @@ class rolesPermissionsController extends Controller
     }
     public function index(Request $request)
     {
-        if($request->user()->cannot('VIEW_ROLES_PERMISSIONS',Role::class))
+        if($request->user()->cannot('view-role-submenu',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('VIEW_ROLES_PERMISSIONS'));
+            return back()->with('fail',$this->permissionDeniedMessage('view-role-submenu'));
         }
 
-        //
-        $roles=DB::table('roles')->get();
-        $permissions=DB::table('permissions')->get();
-        return view('controls.role_permissions',compact('roles','permissions'));
+        return redirect()->route('roles.index');
     }
 }

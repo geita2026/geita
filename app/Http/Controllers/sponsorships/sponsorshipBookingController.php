@@ -28,8 +28,8 @@ class sponsorshipBookingController extends Controller
     public function index(Request $request)
     {
         try {
-            if ($request->user()->cannot('BOOK_SPONSORSHIP', Role::class)) {
-                return back()->with('fail', $this->permissionDeniedMessage('BOOK_SPONSORSHIP'));
+            if ($request->user()->cannot('view-sponsorship-booking-submenu', Role::class)) {
+                return back()->with('fail', $this->permissionDeniedMessage('view-sponsorship-booking-submenu'));
             }
             //
             $companies = companies::orderBy('companyName', 'ASC')->get(['companyID', 'companyName']);
@@ -56,8 +56,8 @@ class sponsorshipBookingController extends Controller
      */
     public function store(Request $request)
     {
-        if ($request->user()->cannot('BOOK_SPONSORSHIP_PACKAGE', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('BOOK_SPONSORSHIP_PACKAGE'));
+        if ($request->user()->cannot('book-sponsorship-package', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('book-sponsorship-package'));
         }
 
         // add data to sponsorship booking table
@@ -96,8 +96,8 @@ class sponsorshipBookingController extends Controller
     public function edit(Request $request, $id)
     {
         try {
-            if ($request->user()->cannot('BOOK_SPONSORSHIP', Role::class)) {
-                return back()->with('fail', $this->permissionDeniedMessage('BOOK_SPONSORSHIP'));
+            if ($request->user()->cannot('book-sponsorship', Role::class)) {
+                return back()->with('fail', $this->permissionDeniedMessage('book-sponsorship'));
             }
             //
             $packages = sponsorship_packages::orderBy('package_name', 'ASC')
@@ -131,8 +131,8 @@ class sponsorshipBookingController extends Controller
      */
     public function show(Request $request, $id)
     {
-        if ($request->user()->cannot('VIEW_SPONSORSHIP_BOOKING', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('VIEW_SPONSORSHIP_BOOKING'));
+        if ($request->user()->cannot('view-sponsorship-booking', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('view-sponsorship-booking'));
         }
 
         session(['event_id' => $id]); // save event id session.
@@ -157,8 +157,8 @@ class sponsorshipBookingController extends Controller
     public function destroy(Request $request, $id)
     {
 
-        if ($request->user()->cannot('DELETE_SPONSORSHIP_BOOKING', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('DELETE_SPONSORSHIP_BOOKING'));
+        if ($request->user()->cannot('delete-sponsorship-booking', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('delete-sponsorship-booking'));
         }
         //
         $sponsor = booked_sponsorship_packages::find($id);

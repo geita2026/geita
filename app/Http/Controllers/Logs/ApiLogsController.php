@@ -21,9 +21,9 @@ class ApiLogsController extends Controller
 
     public function index(Request $request)
     {
-        if($request->user()->cannot('VIEW_API_LOG_SUBMENU',Role::class))
+        if($request->user()->cannot('view-api-log-submenu',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('VIEW_API_LOG_SUBMENU'));
+            return back()->with('fail',$this->permissionDeniedMessage('view-api-log-submenu'));
         }
 
      $data=ApiLogs::orderBy('response_date','DESC')->paginate(20);
@@ -40,9 +40,9 @@ class ApiLogsController extends Controller
      */
     public function destroy(Request $request,$id)
     {
-        if($request->user()->cannot('DELETE_API_LOG',Role::class))
+        if($request->user()->cannot('delete-api-log',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('DELETE_API_LOG'));
+            return back()->with('fail',$this->permissionDeniedMessage('delete-api-log'));
         }
 
         try {

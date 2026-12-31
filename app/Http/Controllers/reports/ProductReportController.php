@@ -20,9 +20,9 @@ class ProductReportController extends Controller
     }
     public function index(Request $request)
     {
-        if($request->user()->cannot('VIEW_EXHIBITION_PRODUCT_REPORT_SUBMENU',Role::class))
+        if($request->user()->cannot('view-exhibition-product-report-submenu',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('VIEW_EXHIBITION_PRODUCT_REPORT_SUBMENU'));
+            return back()->with('fail',$this->permissionDeniedMessage('view-exhibition-product-report-submenu'));
         }
 
         $events=events::orderBy('event_created_at','ASC')->get();
@@ -58,9 +58,9 @@ class ProductReportController extends Controller
      */
     public function destroy(Request $request,$id)
     {
-        if($request->user()->cannot('DELETE_EXHIBITION_PRODUCT_REPORT',Role::class))
+        if($request->user()->cannot('delete-exhibition-product-report',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('DELETE_EXHIBITION_PRODUCT_REPORT'));
+            return back()->with('fail',$this->permissionDeniedMessage('delete-exhibition-product-report'));
         }
         //
         try {

@@ -25,8 +25,8 @@ class GroundVisitorsCountController extends Controller
 
     public function index(Request $request)
     {
-        if ($request->user()->cannot('VIEW_VISITORS', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('VIEW_VISITORS'));
+        if ($request->user()->cannot('view-ground-visitor-submenu', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('view-ground-visitor-submenu'));
         }
 
         $cars=CarSticker::where('event_id',session('liveEvent'))->count();

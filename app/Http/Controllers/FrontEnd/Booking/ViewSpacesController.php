@@ -21,9 +21,9 @@ class ViewSpacesController extends Controller
     }
     public function index(Request $request)
     {
-        if($request->user()->cannot('VIEW_CUSTOMER_BOOKING',Role::class))
+        if($request->user()->cannot('view-customer-booking',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('VIEW_CUSTOMER_BOOKING'));
+            return back()->with('fail',$this->permissionDeniedMessage('view-customer-booking'));
         }
 
     }
@@ -46,9 +46,9 @@ class ViewSpacesController extends Controller
      */
     public function store(Request $request)
     {
-        if($request->user()->cannot('CREATE_CUSTOMER_BOOKING',Role::class))
+        if($request->user()->cannot('create-customer-booking',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('CREATE_CUSTOMER_BOOKING'));
+            return back()->with('fail',$this->permissionDeniedMessage('create-customer-booking'));
         }
     }
 
@@ -60,9 +60,9 @@ class ViewSpacesController extends Controller
      */
     public function show(Request $request,$id)
     {
-        if($request->user()->cannot('VIEW_CUSTOMER_BOOKING',Role::class))
+        if($request->user()->cannot('view-customer-booking',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('VIEW_CUSTOMER_BOOKING'));
+            return back()->with('fail',$this->permissionDeniedMessage('view-customer-booking'));
         }
 
         $spaces=pavilions::leftJoin('space_categories','pavilions.pavilionCategory','=','space_categories.category_id')
@@ -85,9 +85,9 @@ class ViewSpacesController extends Controller
      */
     public function edit(Request $request,$id)
     {
-        if($request->user()->cannot('UPDATE_CUSTOMER_BOOKING',Role::class))
+        if($request->user()->cannot('update-customer-booking',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('UPDATE_CUSTOMER_BOOKING'));
+            return back()->with('fail',$this->permissionDeniedMessage('update-customer-booking'));
         }
 
         $companies=companies::get(['companyID','companyName']);
@@ -136,9 +136,9 @@ class ViewSpacesController extends Controller
      */
     public function update(Request $request, $id)
     {
-        if($request->user()->cannot('UPDATE_CUSTOMER_BOOKING',Role::class))
+        if($request->user()->cannot('update-customer-booking',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('UPDATE_CUSTOMER_BOOKING'));
+            return back()->with('fail',$this->permissionDeniedMessage('update-customer-booking'));
         }
     }
 
@@ -150,9 +150,9 @@ class ViewSpacesController extends Controller
      */
     public function destroy(Request $request,$id)
     {
-        if($request->user()->cannot('DELETE_CUSTOMER_BOOKING',Role::class))
+        if($request->user()->cannot('delete-customer-booking',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('DELETE_CUSTOMER_BOOKING'));
+            return back()->with('fail',$this->permissionDeniedMessage('delete-customer-booking'));
         }
     }
 }

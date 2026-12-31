@@ -1,15 +1,15 @@
 @php
     $services = [
-        ['MANAGE_PAYMENT', 'payments.index', 'icon-cash3', $isStaff ? 'Payments and receipts' : 'My payments and receipts'],
+        ['view-payment-submenu', 'payments.index', 'icon-cash3', $isStaff ? 'Payments and receipts' : 'My payments and receipts'],
     ];
     if (!$isStaff) {
         $services = array_merge($services, [
-            ['BOOK_SERVICES', 'book-services.index', 'icon-cart-add', 'Book extra services'],
-            ['MANAGE_BADGES_MENU', 'exhibitors_list.index', 'icon-profile', 'Exhibition badges'],
+            ['view-service-booking-submenu', 'book-services.index', 'icon-cart-add', 'Book extra services'],
+            ['view-exhibitor-badge-submenu', 'exhibitors_list.index', 'icon-profile', 'Exhibition badges'],
             ['CONFIRM_JUDGING', 'exhibitor_judging.index', 'icon-trophy2', 'Judging participation'],
         ]);
     }
-    $services = array_filter($services, fn ($service) => Auth::user()->can($service[0]));
+    $services = array_filter($services, fn ($service) => Route::has($service[1]) && Auth::user()->can($service[0]));
 @endphp
 
 @if ($services)

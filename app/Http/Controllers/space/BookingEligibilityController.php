@@ -84,9 +84,9 @@ class BookingEligibilityController extends Controller
 
     private function space(Request $request, string $type, string $id): booths|pavilions
     {
-        abort_if($request->user()->cannot('MANAGE_SPACES', Role::class), 403);
+        abort_if($request->user()->cannot('manage-space-eligibility', Role::class), 403);
         if ($type === 'booths') {
-            abort_if($request->user()->cannot('UPDATE_BOOTH', Role::class), 403);
+            abort_if($request->user()->cannot('update-booth', Role::class), 403);
 
             return booths::findOrFail($id);
         }

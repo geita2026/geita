@@ -60,7 +60,7 @@ Route::prefix('account')->middleware('auth')->group(function () {
     Route::resource('audits', userAuditController::class);
     Route::resource('roles', rolesController::class);
     Route::resource('users', usersController::class);
-    Route::resource('permissions', permissionController::class);
+    Route::resource('permissions', permissionController::class)->only('index');
     Route::resource('profiles', myprofileController::class);
     Route::get('verify_email/{token}', [authController::class, 'activateAccount'])->name('verify_email');
     Route::post('resert_password', [authController::class, 'resertPassword'])->name('resertPassword');

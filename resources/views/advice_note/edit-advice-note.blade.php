@@ -126,7 +126,6 @@
         <th class="text-center">Quantity</th>
         <th>@ Unit COst</th>
         <th class="text-center">Sub Total</th>
-        <th>VAT</th>
     </tr>
 
     {{-- booked space --}}
@@ -136,7 +135,6 @@
         <td>{{ $total_booth*9 }}</td>
         <td>{{ number_format($booth_cost) }}</td>
         <td>{{ number_format($participation_fee) }}</td>
-        <td>Null</td>
     </tr>
     {{-- booked space --}}
 
@@ -147,7 +145,6 @@
         <td>{{ $mandatory_quantity }}</td>
         <td>{{ number_format($service_cost) }}</td>
         <td>{{ number_format($mandatory_quantity*$service_cost) }}</td>
-        <td>Null</td>
     </tr>
     {{-- additional services --}}
 @php
@@ -162,7 +159,6 @@
     <td>{{ $service->service_quantity }}</td>
     <td>{{ $service->serviceCost }}</td>
     <td>{{ number_format(($service->serviceCost)*($service->service_quantity)) }}</td>
-    <td>Null</td>
 </tr>
 @php
 
@@ -177,7 +173,6 @@ $i++;
         {{-- <td colspan="3" ></td> --}}
         <td colspan="4" class=" text-bold">Total: </td>
         <td>{{ number_format(($mandatory_quantity*$service_cost )+($participation_fee)+$optional_service) }}</td>
-        <td>Null</td>
     </tr>
 
 </table>

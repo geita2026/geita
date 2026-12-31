@@ -36,7 +36,7 @@
                         {{ $errors->default->first() }}
                     </div>
                 @endif
-                @can('CREATE_INCOME_LIST')
+                @can('create-income-list')
                     <div class="form-group text-right">
                         <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#income">
                             Register GFS Code <i class="icon-add"></i>
@@ -166,7 +166,7 @@
         </div>
     </div>
     <!-- /dashboard content -->
-    @can('CREATE_INCOME_LIST')
+    @can('create-income-list')
         <div id="income" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="gfs-create-title">
             <div class="modal-dialog" role="document">
                 <div class="modal-content">

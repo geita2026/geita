@@ -1,3 +1,4 @@
+@php $vatRate = \App\Models\setting\DefaultSettings::vatEnabled() ? \App\Models\setting\DefaultSettings::VAT_RATE : 0; @endphp
 <title>
     {{ env('APP_NAME') }} | Print Stickers
 </title>
@@ -76,7 +77,7 @@
                    <div style="text-transform: uppercase; height:1cm; color:green;"><b>{{ Illuminate\Support\Str::limit($item->companyName,30) }}.</b></div>
 
                    <div style="text-align:center;padding:1%; text-transform:uppercase;  background-color: {{ $item->group_background_color }};color:{{ $item->text_color }};">
-                    <b>{{ $item->serviceName }}<br> {{ number_format($item->serviceCost+($item->serviceCost*0.18)) }} {{ $item->type_of_currency }}
+                    <b>{{ $item->serviceName }}<br> {{ number_format($item->serviceCost+($item->serviceCost*$vatRate)) }} {{ $item->type_of_currency }}
                 </div>
                 </td>
             </tr>

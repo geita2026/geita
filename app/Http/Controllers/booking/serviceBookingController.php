@@ -37,8 +37,8 @@ class serviceBookingController extends Controller
 
     private function bookingPage(Request $request, ?string $eventId = null)
     {
-        if ($request->user()->cannot('BOOK_SERVICES')) {
-            return back()->with('fail', $this->permissionDeniedMessage('BOOK_SERVICES'));
+        if ($request->user()->cannot('view-service-booking-submenu')) {
+            return back()->with('fail', $this->permissionDeniedMessage('view-service-booking-submenu'));
         }
 
         $pendingServices = $this->draftQuery($request)
@@ -67,8 +67,8 @@ class serviceBookingController extends Controller
 
     public function store(Request $request)
     {
-        if ($request->user()->cannot('BOOK_SERVICES')) {
-            return back()->with('fail', $this->permissionDeniedMessage('BOOK_SERVICES'));
+        if ($request->user()->cannot('book-services')) {
+            return back()->with('fail', $this->permissionDeniedMessage('book-services'));
         }
         if (!config('global.BOOKING_STATUS')) {
             return back()->with('fail', 'Service booking is currently closed.');
@@ -120,8 +120,8 @@ class serviceBookingController extends Controller
 
     public function destroy(Request $request, string $id)
     {
-        if ($request->user()->cannot('CANCEL_SERVICE_BOOKING')) {
-            return back()->with('fail', $this->permissionDeniedMessage('CANCEL_SERVICE_BOOKING'));
+        if ($request->user()->cannot('cancel-service-booking')) {
+            return back()->with('fail', $this->permissionDeniedMessage('cancel-service-booking'));
         }
 
         $this->draftQuery($request)->whereKey($id)->firstOrFail()->delete();
@@ -147,7 +147,7 @@ class serviceBookingController extends Controller
         return additional_services::where('service_event', $eventId)
             ->whereNotNull('gfs_code')
             ->when($currency, fn ($query) => $query->where('type_of_currency', $currency))
-            ->when($request->user()->cannot('BOOK_ALL_SERVICE'), fn ($query) => $query->where('self_booking', 1));
+            ->when($request->user()->cannot('book-all-service'), fn ($query) => $query->where('self_booking', 1));
     }
 
     private function companyOptions(Request $request, ?string $eventId)

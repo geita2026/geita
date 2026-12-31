@@ -20,9 +20,9 @@ class templateController extends Controller
     }
     public function index(Request $request)
     {
-        if($request->user()->cannot('DOWNLOAD_COMPANY_UPLOAD_TEMPLATE',Role::class))
+        if($request->user()->cannot('download-company-upload-template',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('DOWNLOAD_COMPANY_UPLOAD_TEMPLATE'));
+            return back()->with('fail',$this->permissionDeniedMessage('download-company-upload-template'));
         }
 
         //

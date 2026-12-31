@@ -1,3 +1,4 @@
+@php $vatEnabled = \App\Models\setting\DefaultSettings::vatEnabled(); @endphp
 @foreach ($spaceCategories as $item)
 <div class=" col-md-4 form-group">
     <div class=" card zoom bg-white" style="border:1px solid rgb(138, 172, 177);border-radius:1%">
@@ -28,9 +29,9 @@
         <div class=" card-body h6">
             <p class="h5 text-center">
                 @if ($item->type_of_currency=='USD')
-                {{ $item->type_of_currency }} <b >{{ number_format(160,2) }}</b> (Normal Stand) / 1M<sup>2</sup> , <b>{{ number_format(210,2) }}</b> (Conner Stand) / 1M<sup>2</sup>  (VAT Exclusive)
+                {{ $item->type_of_currency }} <b >{{ number_format(160,2) }}</b> (Normal Stand) / 1M<sup>2</sup> , <b>{{ number_format(210,2) }}</b> (Conner Stand) / 1M<sup>2</sup> {{ $vatEnabled ? ' (VAT Exclusive)' : '' }}
                 @else
-                {{ $item->type_of_currency }} <b >{{ number_format($item->cost_one_msq,2) }}</b>  / 1M<sup>2</sup> (VAT Exclusive)
+                {{ $item->type_of_currency }} <b >{{ number_format($item->cost_one_msq,2) }}</b>  / 1M<sup>2</sup>{{ $vatEnabled ? ' (VAT Exclusive)' : '' }}
                 @endif
                 
             </p>

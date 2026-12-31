@@ -69,11 +69,8 @@
                             <div class="checkbox checkbox-switchery switchery-lg col-md-3"
                                 data-permission-name="{{ $permission->name }}">
                                 <label>
-                                    <input type="checkbox" name="permission[]" value="{{ $permission->id }}"
-                                        class=" switchery"
-                                        @foreach ($myPermissions as $item)
-                                @if ($item->name == $permission->name)
-                                                checked   @endif @endforeach>
+                                    <input type="checkbox" name="permission[]" value="{{ $permission->name }}"
+                                        class="switchery" {{ $myPermissions->contains('name', $permission->name) ? 'checked' : '' }}>
                                     {{ $permission->name }}
                                 </label>
                             </div>

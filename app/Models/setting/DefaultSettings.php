@@ -10,6 +10,18 @@ class DefaultSettings extends Model implements Auditable
 {
     use \OwenIt\Auditing\Auditable;
     use HasFactory;
+    public const VAT_RATE = 0.18;
+
+    public static function vatEnabled(): bool
+    {
+        return (bool) (static::query()->value('vat_enabled') ?? true);
+    }
+
+    public static function vatAmount(float $subtotal, bool $enabled): float
+    {
+        return $enabled ? round($subtotal * self::VAT_RATE, 2) : 0;
+    }
+
     public $timestamps=false;
     protected $primaryKey='default_setting_id';
     public $incrementing=false;
@@ -30,6 +42,7 @@ class DefaultSettings extends Model implements Auditable
     'exchangeRate',
     'allowedNetworks',
     'badge_live_test',
+    'vat_enabled',
 ];
 
 }

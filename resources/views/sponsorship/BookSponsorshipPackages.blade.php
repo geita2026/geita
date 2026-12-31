@@ -124,6 +124,7 @@
                                 @endforeach
 
                                 @if ($i > 1)
+                                    @can('create-invoice')
                                     <form action="{{ route('adviceNotes.store') }}" method="POST">
                                         @csrf
                                         <input type="hidden" name="company_id" value="{{ $item->companyID }}">
@@ -141,6 +142,7 @@
                                             </td>
                                         </tr>
                                     </form>
+                                    @endcan
                                 @endif
 
                             </tbody>

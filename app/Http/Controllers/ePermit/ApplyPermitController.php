@@ -44,8 +44,8 @@ class ApplyPermitController extends Controller
     public function index(Request $request)
     {
         try {
-            if ($request->user()->cannot('MANAGE_PERMIT_APPLICATION', Role::class)) {
-                return back()->with('fail', $this->permissionDeniedMessage('MANAGE_PERMIT_APPLICATION'));
+            if ($request->user()->cannot('manage-permit-application', Role::class)) {
+                return back()->with('fail', $this->permissionDeniedMessage('manage-permit-application'));
             }
 
             $applications = ePermitApplication::orderBy('applicationDate', 'DESC')
@@ -75,8 +75,8 @@ class ApplyPermitController extends Controller
     public function create(Request $request)
     {
         try {
-            if ($request->user()->cannot('MANAGE_PERMIT_APPLICATION', Role::class)) {
-                return back()->with('fail', $this->permissionDeniedMessage('MANAGE_PERMIT_APPLICATION'));
+            if ($request->user()->cannot('manage-permit-application', Role::class)) {
+                return back()->with('fail', $this->permissionDeniedMessage('manage-permit-application'));
             }
             $proEvents = PromotionEventType::get([
                 'eventTypeId',
@@ -105,8 +105,8 @@ class ApplyPermitController extends Controller
     public function store(Request $request)
     {
         try {
-            if ($request->user()->cannot('MANAGE_PERMIT_APPLICATION', Role::class)) {
-                return back()->with('fail', $this->permissionDeniedMessage('MANAGE_PERMIT_APPLICATION'));
+            if ($request->user()->cannot('manage-permit-application', Role::class)) {
+                return back()->with('fail', $this->permissionDeniedMessage('manage-permit-application'));
             }
             $validator = Validator::make($request->all(), [
                 'typeOfPromotionEvent' => 'required',
@@ -152,8 +152,8 @@ class ApplyPermitController extends Controller
     public function show(Request $request, $id)
     {
         try {
-            if ($request->user()->cannot('MANAGE_PERMIT_APPLICATION', Role::class)) {
-                return back()->with('fail', $this->permissionDeniedMessage('MANAGE_PERMIT_APPLICATION'));
+            if ($request->user()->cannot('manage-permit-application', Role::class)) {
+                return back()->with('fail', $this->permissionDeniedMessage('manage-permit-application'));
             }
             $products = Product::get();
             $sectors = sectors::get(['sectorID', 'sectorName']);
@@ -206,8 +206,8 @@ class ApplyPermitController extends Controller
     public function edit(Request $request, $id)
     {
         try {
-            if ($request->user()->cannot('MANAGE_PERMIT_APPLICATION', Role::class)) {
-                return back()->with('fail', $this->permissionDeniedMessage('MANAGE_PERMIT_APPLICATION'));
+            if ($request->user()->cannot('manage-permit-application', Role::class)) {
+                return back()->with('fail', $this->permissionDeniedMessage('manage-permit-application'));
             }
             $permit = ApplicationInvoice::leftJoin('e_permit_applications', 'application_invoices.referenceApplication', '=', 'e_permit_applications.applicationId')
                 ->leftJoin('trade_promotion_events', 'e_permit_applications.applicationId', '=', 'trade_promotion_events.eventApplicationId')
@@ -244,8 +244,8 @@ class ApplyPermitController extends Controller
     public function update(Request $request, $id)
     {
         try {
-            if ($request->user()->cannot('MANAGE_PERMIT_APPLICATION', Role::class)) {
-                return back()->with('fail', $this->permissionDeniedMessage('MANAGE_PERMIT_APPLICATION'));
+            if ($request->user()->cannot('manage-permit-application', Role::class)) {
+                return back()->with('fail', $this->permissionDeniedMessage('manage-permit-application'));
             }
             if ($request->source == 1) {
                 $MOFAttachment = Null;
@@ -342,8 +342,8 @@ class ApplyPermitController extends Controller
     public function destroy(Request $request, $id)
     {
         try {
-            if ($request->user()->cannot('DELETE_PERMIT_APPLICATION', Role::class)) {
-                return back()->with('fail', $this->permissionDeniedMessage('DELETE_PERMIT_APPLICATION'));
+            if ($request->user()->cannot('delete-permit-application', Role::class)) {
+                return back()->with('fail', $this->permissionDeniedMessage('delete-permit-application'));
             }
             $application = ePermitApplication::where('applicationId', $id)->where('applicationStatus', '<', 6)->first();
             if ($application) {

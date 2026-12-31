@@ -2,7 +2,6 @@
 
 namespace App\Providers;
 
-use App\Support\PermissionNames;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
 use Illuminate\Support\Facades\Gate;
 
@@ -26,18 +25,7 @@ class AuthServiceProvider extends ServiceProvider
     {
         $this->registerPolicies();
 
-        // Implicitly grant "Super Admin" role all permissions
-        // This works in the app by using gate-related functions like auth()->user->can() and @can()
-        $permissionAliases = PermissionNames::aliases();
-
-        Gate::before(function ($user, $ability) use ($permissionAliases) {
-            if ($user->hasRole('Super Admin')) {
-                return true;
-            }
-
-            $permission = PermissionNames::canonical($ability, $permissionAliases);
-
-            return $permission && $user->checkPermissionTo($permission, 'web') ? true : null;
-        });
+        // Spatie registers the normal permission check on Laravel's Gate.
+        Gate::before(fn ($user) => $user->hasRole('Super Admin', 'web') ? true : null);
     }
 }

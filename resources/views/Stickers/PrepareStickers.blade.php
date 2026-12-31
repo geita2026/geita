@@ -1,3 +1,4 @@
+@php $vatRate = \App\Models\setting\DefaultSettings::vatEnabled() ? \App\Models\setting\DefaultSettings::VAT_RATE : 0; @endphp
 <x-app-layout>
     <title>{{ env('APP_NAME') }} | Stickers</title>
     <!-- dashboard -->
@@ -81,7 +82,7 @@
                                 {{ $item->companyName }}
                             </td>
                             <td  class=" text-center"><b class="label label-block p-20" style="background-color: {{ $item->group_background_color }};color:{{ $item->text_color }};" class=" p-20">
-                                {{ $item->serviceName }} - {{ number_format($item->serviceCost+(0.18*$item->serviceCost),2) }} {{ $item->type_of_currency }}</b>
+                                {{ $item->serviceName }} - {{ number_format($item->serviceCost+($vatRate*$item->serviceCost),2) }} {{ $item->type_of_currency }}</b>
                             </td>
                             <td class=" text-center">{{ $item->plate_number }}</td>
                             <td class=" text-center">

@@ -28,8 +28,8 @@ class spaceCategoryController extends Controller
     public function index(Request $request)
     {
         try {
-            if ($request->user()->cannot('MANAGE_SPACES', Role::class)) {
-                return back()->with('fail', $this->permissionDeniedMessage('MANAGE_SPACES'));
+            if ($request->user()->cannot('view-exhibition-space-category-submenu', Role::class)) {
+                return back()->with('fail', $this->permissionDeniedMessage('view-exhibition-space-category-submenu'));
             }
             //
             $categories = space_categories::leftJoin('events', 'space_categories.category_event', '=', 'events.event_id')
@@ -52,8 +52,8 @@ class spaceCategoryController extends Controller
     public function create(Request $request)
     {
         try {
-            if ($request->user()->cannot('MANAGE_SPACES', Role::class)) {
-                return back()->with('fail', $this->permissionDeniedMessage('MANAGE_SPACES'));
+            if ($request->user()->cannot('create-exhibition-space-category', Role::class)) {
+                return back()->with('fail', $this->permissionDeniedMessage('create-exhibition-space-category'));
             }
             $events = events::orderBy('event_status', 'DESC')->orderBy('event_start_date', 'DESC')->get();
             return view('space.add-space-category', compact('events'));
@@ -71,8 +71,8 @@ class spaceCategoryController extends Controller
     public function store(Request $request)
     {
         try {
-            if ($request->user()->cannot('MANAGE_SPACES', Role::class)) {
-                return back()->with('fail', $this->permissionDeniedMessage('MANAGE_SPACES'));
+            if ($request->user()->cannot('create-exhibition-space-category', Role::class)) {
+                return back()->with('fail', $this->permissionDeniedMessage('create-exhibition-space-category'));
             }
             //
             $validator = Validator::make($request->all(), [
@@ -110,8 +110,8 @@ class spaceCategoryController extends Controller
     public function edit(Request $request, $id)
     {
         try {
-            if ($request->user()->cannot('MANAGE_SPACES', Role::class)) {
-                return back()->with('fail', $this->permissionDeniedMessage('MANAGE_SPACES'));
+            if ($request->user()->cannot('update-exhibition-space-category', Role::class)) {
+                return back()->with('fail', $this->permissionDeniedMessage('update-exhibition-space-category'));
             }
             $events = events::orderBy('event_status', 'DESC')->orderBy('event_start_date', 'DESC')->get();
             $categories = space_categories::leftJoin('events', 'space_categories.category_event', '=', 'events.event_id')
@@ -133,8 +133,8 @@ class spaceCategoryController extends Controller
     public function update(Request $request, $id)
     {
         try {
-            if ($request->user()->cannot('MANAGE_SPACES', Role::class)) {
-                return back()->with('fail', $this->permissionDeniedMessage('MANAGE_SPACES'));
+            if ($request->user()->cannot('update-exhibition-space-category', Role::class)) {
+                return back()->with('fail', $this->permissionDeniedMessage('update-exhibition-space-category'));
             }
             //
             $validator = Validator::make($request->all(), [
@@ -183,8 +183,8 @@ class spaceCategoryController extends Controller
     public function destroy(Request $request, $id)
     {
         try {
-            if ($request->user()->cannot('DELETE_EXHIBITION_SPACE_CATEGORY', Role::class)) {
-                return back()->with('fail', $this->permissionDeniedMessage('DELETE_EXHIBITION_SPACE_CATEGORY'));
+            if ($request->user()->cannot('delete-exhibition-space-category', Role::class)) {
+                return back()->with('fail', $this->permissionDeniedMessage('delete-exhibition-space-category'));
             }
             $category = space_categories::find($id);
             $img = str_replace(env('APP_URL') . '/public/uploadedFiles/','',$category->category_icon);

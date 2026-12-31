@@ -262,6 +262,20 @@
                 </div>
             </div>
 
+            <div class="settings-section">
+                <div class="settings-title">Value Added Tax (VAT)</div>
+                <div class="settings-desc">
+                    Applies to new invoices and booking prices. At 0%, invoices omit the VAT line.
+                    Existing invoices keep their original totals.
+                </div>
+                <label for="vat_enabled">VAT rate</label>
+                <select id="vat_enabled" name="vat_enabled" class="form-control" required
+                        @cannot('update-default-settings', \Spatie\Permission\Models\Role::class) disabled @endcannot>
+                    <option value="1" {{ ($item->vat_enabled ?? true) ? 'selected' : '' }}>18%</option>
+                    <option value="0" {{ ($item->vat_enabled ?? true) ? '' : 'selected' }}>0% (No VAT)</option>
+                </select>
+            </div>
+
             {{-- ================= OPTIONAL FEATURES ================= --}}
             <div class="settings-section">
                 <div class="settings-title">Optional Features</div>
@@ -328,11 +342,13 @@
             </div>
 
             {{-- SAVE --}}
+            @can('update-default-settings')
             <div class="sticky-save">
                 <button type="submit" class="btn btn-primary btn-lg">
                     Save System Settings
                 </button>
             </div>
+            @endcan
 
         </form>
     </div>

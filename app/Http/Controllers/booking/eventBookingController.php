@@ -26,8 +26,8 @@ class eventBookingController extends Controller
     }
     public function index(Request $request)
     {
-        if ($request->user()->cannot('BOOK_SPACE', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('BOOK_SPACE'));
+        if ($request->user()->cannot('book-space', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('book-space'));
         }
 
         return redirect()->route('booking.index');
@@ -41,8 +41,8 @@ class eventBookingController extends Controller
      */
     public function show(Request $request, $id)
     {
-        if ($request->user()->cannot('BOOK_SPACE', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('BOOK_SPACE'));
+        if ($request->user()->cannot('book-space', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('book-space'));
         }
 
         $eventId = session('liveEvent');

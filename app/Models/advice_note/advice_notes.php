@@ -47,7 +47,7 @@ class advice_notes extends Model implements Auditable
     public function canDownload(User $user): bool
     {
         return $this->isApproved()
-            && $user->canAny(['MANAGE_INVOICES', 'DOWNLOAD_INVOICE'], Role::class)
+            && $user->can('download-invoice', Role::class)
             && ((int) $user->account_type === 1 || $this->newQuery()->visibleTo($user)->whereKey($this->getKey())->exists());
     }
 

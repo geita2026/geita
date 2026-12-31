@@ -108,17 +108,11 @@
                     </tr>
 
 
-                    @if ($item->vat>0)
+                    @php $vat = $item->total_vat_amount ?? \App\Models\setting\DefaultSettings::vatAmount($total, $item->vat > 0); @endphp
+                    @if ($vat > 0)
                     <tr>
                         <td colspan="3" style="text-align: right">VAT (18%)</td>
-                        <td style="text-align: right"><b>{{ number_format(($vat=$total*$item->vat),2) }}</b> {{ $particular->type_of_currency }}</td>
-                        <td></td>
-                    </tr>
-                    @else
-                    @php $vat=0; @endphp
-                    <tr>
-                        <td colspan="3" style="text-align: right">VAT</td>
-                        <td style="text-align: right;"><b>Null</b></td>
+                        <td style="text-align: right"><b>{{ number_format($vat,2) }}</b> {{ $particular->type_of_currency }}</td>
                         <td></td>
                     </tr>
                     @endif
@@ -127,7 +121,7 @@
 
                     <tr>
                         <td colspan="3" style="text-align:right"> TOTAL COST: </td>
-                        <td style="text-align:right"><b>{{ number_format(($total+$vat),2) }}</b> {{ $particular->type_of_currency }}</td>
+                        <td style="text-align:right"><b>{{ number_format($item->total_amount ?? ($total + $vat),2) }}</b> {{ $particular->type_of_currency }}</td>
                         <td></td>
                     </tr>
 

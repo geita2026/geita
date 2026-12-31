@@ -24,8 +24,8 @@ class rolesController extends Controller
 
     public function index(Request $request)
     {
-        if ($request->user()->cannot('MANAGE_ROLE', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('MANAGE_ROLE'));
+        if ($request->user()->cannot('view-role-submenu', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('view-role-submenu'));
         }
         $roles = DB::table('roles')->orderBy('id')->get();
         return view('controls.controls', compact('roles'));
@@ -38,8 +38,8 @@ class rolesController extends Controller
      */
     public function create(Request $request)
     {
-        if ($request->user()->cannot('MANAGE_ROLE', Role::class,)) {
-            return back()->with('fail', $this->permissionDeniedMessage('MANAGE_ROLE'));
+        if ($request->user()->cannot('create-role', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('create-role'));
         }
 
         $roles = DB::table('roles')->get();
@@ -55,18 +55,19 @@ class rolesController extends Controller
      */
     public function store(Request $request)
     {
-        if ($request->user()->cannot('MANAGE_ROLE', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('MANAGE_ROLE'));
+        if ($request->user()->cannot('create-role', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('create-role'));
         }
         $request->validate([
             'role_name' => 'required|string|max:100|unique:roles,name',
-            'permission' => 'required'
+            'permission' => 'required|array',
+            'permission.*' => 'string|exists:permissions,name'
         ]);
 
         try {
             Role::create(['name' => $request->role_name]);
             $role = Role::where('name', $request->role_name)->first();
-            $role->syncPermissions($request->permission);
+            $role->syncPermissions($request->input('permission', []));
             return redirect()->route('roles.index')->with('success', config('Messages.200'));
         } catch (\Throwable $th) {
             return redirect()->back()->with('fail', config('Messages.500') . $th->getMessage());
@@ -81,8 +82,8 @@ class rolesController extends Controller
      */
     public function show(Request $request, $id)
     {
-        if ($request->user()->cannot('MANAGE_ROLE', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('MANAGE_ROLE'));
+        if ($request->user()->cannot('update-role', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('update-role'));
         }
         //
         $roles = Role::where('roles.id', $id)->get();
@@ -103,18 +104,7 @@ class rolesController extends Controller
      */
     public function edit(Request $request, $id)
     {
-        //
-        if ($request->user()->cannot('VIEW_ROLE', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('VIEW_ROLE'));
-        }
-
-        $roles = Role::where('roles.id', $id)
-            ->with('permissions')
-            ->get();
-
-        $permissions = DB::table('permissions')->orderBy('id', 'ASC')
-            ->get();
-        return view('controls.edit_control', compact('roles', 'permissions'));
+        return $this->show($request, $id);
     }
 
     /**
@@ -128,18 +118,23 @@ class rolesController extends Controller
     {
 
         try {
-            if ($request->user()->cannot('UPDATE_ROLE', Role::class)) {
-                return back()->with('fail', $this->permissionDeniedMessage('UPDATE_ROLE'));
+            if ($request->user()->cannot('update-role', Role::class)) {
+                return back()->with('fail', $this->permissionDeniedMessage('update-role'));
             }
             $validator = Validator::make($request->all(), [
-                'role_name' => 'required|string|max:100'
+                'role_name' => 'required|string|max:100',
+                'permission' => 'sometimes|array',
+                'permission.*' => 'string|exists:permissions,name'
             ]);
             if ($validator->fails()) {
                 return back()->with('fail', implode(',', $validator->getMessageBag()->all()));
             }
             $role = Role::find($id);
+            if ($role->name === 'Super Admin' && $request->role_name !== $role->name) {
+                return back()->with('fail', 'The Super Admin role cannot be renamed.');
+            }
             $role->update(['name' => $request->role_name]);
-            $role->syncPermissions($request->permission);
+            $role->syncPermissions($request->input('permission', []));
             return back()->with('success', config('Messages.200'));
         } catch (\Throwable $th) {
             return back()->with('fail', config('Messages.500'));
@@ -155,8 +150,8 @@ class rolesController extends Controller
     public function destroy(Request $request, $id)
     {
         try {
-            if ($request->user()->cannot('DELETE_ROLE', Role::class)) {
-                return back()->with('fail', $this->permissionDeniedMessage('DELETE_ROLE'));
+            if ($request->user()->cannot('delete-role', Role::class)) {
+                return back()->with('fail', $this->permissionDeniedMessage('delete-role'));
             }
             $role = role::find($id);
             if ($role->name == 'Super Admin') {

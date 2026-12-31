@@ -23,8 +23,8 @@ class FirstCompanyRegistrationController extends Controller
 
     public function storeFromCompanyList(Request $request)
     {
-        if ($request->user()->cannot('CREATE_COMPANY')) {
-            return back()->with('fail', $this->permissionDeniedMessage('CREATE_COMPANY'));
+        if ($request->user()->cannot('create-company')) {
+            return back()->with('fail', $this->permissionDeniedMessage('create-company'));
         }
 
         return $this->register($request, false);

@@ -8,6 +8,12 @@ Set `SUPER_ADMIN_EMAIL` and `SUPER_ADMIN_PASSWORD` in `.env` before running `php
 
 Sign in at `/login` with the configured email and password. Re-running the seeder preserves the account's current password.
 
+## Sidebar and permissions
+
+The sidebar is defined in `resources/views/layouts/sidebar.blade.php`. Each page requires its parent menu and submenu permissions. For example, assign `view-company-menu` and `view-company-submenu` for the list, then grant `create-company` separately for registration. For invoices use `view-invoice-menu`, `view-invoice-submenu`, and `view-invoice` for details. Use Roles to assign access.
+
+Maintain the complete permission list in `database/seeders/PermissionSeeder.php`. Run `php artisan db:seed --class=PermissionSeeder` after changes. It keeps existing matches, migrates known legacy grants, and **deletes unlisted permissions and their grants**. This application uses the web guard. Back up custom grants before deploying. The seeder clears the permission cache.
+
 ## Deployment Notes
 
 Set `APP_NAME="GeMEMIS"` in the deployment environment before refreshing the configuration cache.
@@ -15,8 +21,9 @@ Set `APP_NAME="GeMEMIS"` in the deployment environment before refreshing the con
 After every deployment, run the following commands in order:
 
 ```bash
-php artisan migrate
 php artisan config:cache
+php artisan migrate
+php artisan db:seed --class=PermissionSeeder
 php artisan permission:cache-reset
 ```
 

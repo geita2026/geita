@@ -19,8 +19,8 @@ class EventParticipantController extends Controller
      */
     public function index(Request $request)
     {
-        if ($request->user()->cannot('MANAGE_EVENT_PARTICIPANT', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('MANAGE_EVENT_PARTICIPANT'));
+        if ($request->user()->cannot('view-event-participant-submenu', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('view-event-participant-submenu'));
         }
         $event=$request->eventNumber;
         $participants = EventParticipant::orderBy('participantRank','ASC')
@@ -44,8 +44,8 @@ class EventParticipantController extends Controller
      */
     public function store(Request $request)
     {
-        if ($request->user()->cannot('MANAGE_EVENT_PARTICIPANT', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('MANAGE_EVENT_PARTICIPANT'));
+        if ($request->user()->cannot('create-event-participant', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('create-event-participant'));
         }
         $request->validate([
             'participantName' => 'required',
@@ -99,8 +99,8 @@ class EventParticipantController extends Controller
      */
     public function update(Request $request, $id)
     {
-        if ($request->user()->cannot('MANAGE_EVENT_PARTICIPANT', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('MANAGE_EVENT_PARTICIPANT'));
+        if ($request->user()->cannot('update-event-participant', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('update-event-participant'));
         }
     }
 
@@ -117,8 +117,8 @@ class EventParticipantController extends Controller
      */
     public function destroy(Request $request, $id)
     {
-        if ($request->user()->cannot('DELETE_EVENT_PARTICIPANT', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('DELETE_EVENT_PARTICIPANT'));
+        if ($request->user()->cannot('delete-event-participant', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('delete-event-participant'));
         }
 
         try {
@@ -142,8 +142,8 @@ class EventParticipantController extends Controller
     }
 
     public function updateParticipant(Request $request){
-        if ($request->user()->cannot('MANAGE_EVENT_PARTICIPANT', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('MANAGE_EVENT_PARTICIPANT'));
+        if ($request->user()->cannot('manage-event-participant', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('manage-event-participant'));
         }
         $id=$request->participantId;
         $request->validate([

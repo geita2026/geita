@@ -33,9 +33,9 @@ class CustomerBookingController extends Controller
     }
     public function index(Request $request)
     {
-        if($request->user()->cannot('BOOK_SPACE',Role::class))
+        if($request->user()->cannot('book-space',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('BOOK_SPACE'));
+            return back()->with('fail',$this->permissionDeniedMessage('book-space'));
         }
     }
 
@@ -46,9 +46,9 @@ class CustomerBookingController extends Controller
      */
     public function create(Request $request)
     {
-        if($request->user()->cannot('BOOK_SPACE',Role::class))
+        if($request->user()->cannot('book-space',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('BOOK_SPACE'));
+            return back()->with('fail',$this->permissionDeniedMessage('book-space'));
         }
     }
 
@@ -60,9 +60,9 @@ class CustomerBookingController extends Controller
      */
     public function store(Request $request)
     {
-        if($request->user()->cannot('BOOK_SPACE',Role::class))
+        if($request->user()->cannot('book-space',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('BOOK_SPACE'));
+            return back()->with('fail',$this->permissionDeniedMessage('book-space'));
         }
 
         $event=session('event_id'); // get event selected
@@ -227,9 +227,9 @@ class CustomerBookingController extends Controller
      */
     public function show(Request $request,$id)
     {
-        if($request->user()->cannot('BOOK_SPACE',Role::class))
+        if($request->user()->cannot('book-space',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('BOOK_SPACE'));
+            return back()->with('fail',$this->permissionDeniedMessage('book-space'));
         }
         //
         $companies=companies::get(['companyID','companyName']);
@@ -282,9 +282,9 @@ class CustomerBookingController extends Controller
      */
     public function edit(Request $request,$id)
     {
-        if($request->user()->cannot('BOOK_SPACE',Role::class))
+        if($request->user()->cannot('book-space',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('BOOK_SPACE'));
+            return back()->with('fail',$this->permissionDeniedMessage('book-space'));
         }
 
             $bookedBooths=booths::leftJoin('pavilions','booths.pavilionID','=','pavilions.pavilionID')
@@ -331,9 +331,9 @@ class CustomerBookingController extends Controller
      */
     public function update(Request $request, $id)
     {
-        if($request->user()->cannot('BOOK_SPACE',Role::class))
+        if($request->user()->cannot('book-space',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('BOOK_SPACE'));
+            return back()->with('fail',$this->permissionDeniedMessage('book-space'));
         }
     }
 
@@ -345,9 +345,9 @@ class CustomerBookingController extends Controller
      */
     public function destroy(Request $request,$id)
     {
-        if($request->user()->cannot('BOOK_SPACE',Role::class))
+        if($request->user()->cannot('book-space',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('BOOK_SPACE'));
+            return back()->with('fail',$this->permissionDeniedMessage('book-space'));
         }
 
         try {

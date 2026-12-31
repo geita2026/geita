@@ -27,8 +27,8 @@ class BookingTransferController extends Controller
     public function index(Request $request)
     {
         try {
-            if ($request->user()->cannot('TRANSFER_BOOKING_TRANSFER', Role::class)) {
-                return back()->with('fail', $this->permissionDeniedMessage('TRANSFER_BOOKING_TRANSFER'));
+            if ($request->user()->cannot('view-booking-transfer-submenu', Role::class)) {
+                return back()->with('fail', $this->permissionDeniedMessage('view-booking-transfer-submenu'));
             }
             if ($request->eventName!= null) {
                 session(['transferEvent' => $request->eventName]);
@@ -55,8 +55,8 @@ class BookingTransferController extends Controller
     public function create(Request $request)
     {
         try {
-            if ($request->user()->cannot('TRANSFER_BOOKING_TRANSFER', Role::class)) {
-                return back()->with('fail', $this->permissionDeniedMessage('TRANSFER_BOOKING_TRANSFER'));
+            if ($request->user()->cannot('transfer-booking', Role::class)) {
+                return back()->with('fail', $this->permissionDeniedMessage('transfer-booking'));
             }
             session('companyID');
 
@@ -137,8 +137,8 @@ class BookingTransferController extends Controller
     public function store(Request $request)
     {
         try {
-            if ($request->user()->cannot('TRANSFER_BOOKING_TRANSFER', Role::class)) {
-                return back()->with('fail', $this->permissionDeniedMessage('TRANSFER_BOOKING_TRANSFER'));
+            if ($request->user()->cannot('transfer-booking', Role::class)) {
+                return back()->with('fail', $this->permissionDeniedMessage('transfer-booking'));
             }
             $validator = Validator::make($request->all(), [
                 'bookingId' => 'required',
@@ -174,6 +174,7 @@ class BookingTransferController extends Controller
      */
     public function show(Request $request, $id)
     {
+        $this->authorize('transfer-booking');
         $booths = booths::where('pavilionID', '0')->get(); // default No Booths;
 
         if ($request->pavilionId) {
@@ -206,8 +207,8 @@ class BookingTransferController extends Controller
     public function update(Request $request, $id)
     {
         try {
-            if ($request->user()->cannot('APPROVE_BOOKING_TRANSFER', Role::class)) {
-                return back()->with('fail', $this->permissionDeniedMessage('APPROVE_BOOKING_TRANSFER'));
+            if ($request->user()->cannot('approve-booking-transfer', Role::class)) {
+                return back()->with('fail', $this->permissionDeniedMessage('approve-booking-transfer'));
             }
             $booking = booked_pavilions::find($id);
             $booking->update([

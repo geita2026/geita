@@ -23,9 +23,9 @@ class VirtualMessagesController extends Controller
     }
     public function index(Request $request)
     {
-        if($request->user()->cannot('VIEW_VIRTUAL_MESSAGES',Role::class))
+        if($request->user()->cannot('view-virtual-messages',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('VIEW_VIRTUAL_MESSAGES'));
+            return back()->with('fail',$this->permissionDeniedMessage('view-virtual-messages'));
         }
 
         $messages=VirtualMessages::orderBy('message_sent_on','DESC')->where('message_from',Auth::user()->user_uuid)->get();
@@ -43,9 +43,9 @@ class VirtualMessagesController extends Controller
      */
     public function store(Request $request)
     {
-        if($request->user()->cannot('SEND_VIRTUAL_MESSAGES',Role::class))
+        if($request->user()->cannot('send-virtual-messages',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('SEND_VIRTUAL_MESSAGES'));
+            return back()->with('fail',$this->permissionDeniedMessage('send-virtual-messages'));
         }
 
         try {
@@ -101,9 +101,9 @@ class VirtualMessagesController extends Controller
      */
     public function show(Request $request,$id)
     {
-        if($request->user()->cannot('VIEW_VIRTUAL_MESSAGE',Role::class))
+        if($request->user()->cannot('view-virtual-message',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('VIEW_VIRTUAL_MESSAGE'));
+            return back()->with('fail',$this->permissionDeniedMessage('view-virtual-message'));
         }
        try {
         session(['message_to'=>$id]);
@@ -125,9 +125,9 @@ class VirtualMessagesController extends Controller
      */
     public function destroy(Request $request ,$id)
     {
-        if($request->user()->cannot('DELETE_VIRTUAL_MESSAGES',Role::class))
+        if($request->user()->cannot('delete-virtual-messages',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('DELETE_VIRTUAL_MESSAGES'));
+            return back()->with('fail',$this->permissionDeniedMessage('delete-virtual-messages'));
         }
        try
        {

@@ -28,9 +28,9 @@ class VirtualPavilionController extends Controller
 
     public function index(Request $request)
     {
-        if($request->user()->cannot('VIEW_VIRTUAL_PAVILIONS',Role::class))
+        if($request->user()->cannot('view-virtual-pavilions',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('VIEW_VIRTUAL_PAVILIONS'));
+            return back()->with('fail',$this->permissionDeniedMessage('view-virtual-pavilions'));
         }
 
         try {
@@ -69,9 +69,9 @@ class VirtualPavilionController extends Controller
      */
     public function store(Request $request)
     {
-        if($request->user()->cannot('CREATE_VIRTUAL_PAVILIONS',Role::class))
+        if($request->user()->cannot('create-virtual-pavilions',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('CREATE_VIRTUAL_PAVILIONS'));
+            return back()->with('fail',$this->permissionDeniedMessage('create-virtual-pavilions'));
         }
         //
        $id=session('participation_id');
@@ -125,9 +125,9 @@ class VirtualPavilionController extends Controller
      */
     public function edit(Request $request,$id)
     {
-        if($request->user()->cannot('UPDATE_VIRTUAL_PAVILIONS',Role::class))
+        if($request->user()->cannot('update-virtual-pavilions',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('UPDATE_VIRTUAL_PAVILIONS'));
+            return back()->with('fail',$this->permissionDeniedMessage('update-virtual-pavilions'));
         }
         //
         session(['participation_id'=>$id]);
@@ -148,9 +148,9 @@ class VirtualPavilionController extends Controller
      */
     public function update(Request $request, $id)
     {
-        if($request->user()->cannot('UPDATE_VIRTUAL_PAVILIONS',Role::class))
+        if($request->user()->cannot('update-virtual-pavilions',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('UPDATE_VIRTUAL_PAVILIONS'));
+            return back()->with('fail',$this->permissionDeniedMessage('update-virtual-pavilions'));
         }
 
         // return $request;
@@ -188,11 +188,7 @@ class VirtualPavilionController extends Controller
      */
     public function destroy(Request $request,$id)
     {
-        // if($request->user()->cannot('DELETE_VIRTUAL_PAVILIONS',Role::class))
-        // {
-        //     return back()->with('fail','You do not have permission to perform this Action');
-        // }
-        //
+        $this->authorize('delete-virtual-pavilion');
         try {
             {
                 $image=VirtualFiles::find($id);

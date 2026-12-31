@@ -16,6 +16,5 @@ class SystemSetting extends Model implements Auditable
     protected $keyType='string';
     protected $fillable=[
         'setting_id','edited_by','control_number_deadline','invoice_other_information',
-        'level_two_menu_link','level_two_gate_name','upper_level_id'
     ];
 }

@@ -57,8 +57,8 @@ class companyUserControllers extends Controller
     private function companyUsersView(Request $request, ?string $companyId = null)
     {
         $viewer = $request->user();
-        if ($viewer->cannot('VIEW_COMPANY_USER', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('VIEW_COMPANY_USER'));
+        if ($viewer->cannot('view-company-user-submenu', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('view-company-user-submenu'));
         }
 
         $memberships = DB::table('company_admins')
@@ -107,6 +107,7 @@ class companyUserControllers extends Controller
      */
     public function edit($id)
     {
+        $this->authorize('update-company-user');
         $users = User::leftJoin('companies', 'users.myCompany', '=', 'companies.companyID')
             ->leftJoin('roles', 'users.role', '=', 'roles.id')
             ->where('user_uuid', $id)->get();
@@ -124,8 +125,8 @@ class companyUserControllers extends Controller
     public function update(Request $request, $id)
     {
         try {
-            if ($request->user()->cannot('UPDATE_COMPANY_USER', Role::class)) {
-                return back()->with('fail', $this->permissionDeniedMessage('UPDATE_COMPANY_USER'));
+            if ($request->user()->cannot('update-company-user', Role::class)) {
+                return back()->with('fail', $this->permissionDeniedMessage('update-company-user'));
             }
             $userId = User::where('user_uuid', $id)->first()->id;
 
@@ -160,8 +161,8 @@ class companyUserControllers extends Controller
     public function destroy(Request $request, $id)
     {
         try {
-            if ($request->user()->cannot('SUNSPEND_USER_ACCOUNT', Role::class)) {
-                return back()->with('fail', $this->permissionDeniedMessage('SUNSPEND_USER_ACCOUNT'));
+            if ($request->user()->cannot('suspend-user-account', Role::class)) {
+                return back()->with('fail', $this->permissionDeniedMessage('suspend-user-account'));
             }
             $user = User::where('user_uuid', $id)->first();
             if ($user->account_status == 0) {

@@ -33,8 +33,8 @@ class bookedUnbookedReportController extends Controller
     }
     public function index(Request $request)
     {
-        if ($request->user()->cannot('VIEW_SPACE_BOOKING_REPORT_SUBMENU', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('VIEW_SPACE_BOOKING_REPORT_SUBMENU'));
+        if ($request->user()->cannot('view-space-booking-report-submenu', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('view-space-booking-report-submenu'));
         }
         $event = $request->event;
         $pavilionCategories = space_categories::where('category_event', session('liveEvent'))
@@ -175,8 +175,8 @@ class bookedUnbookedReportController extends Controller
 
     public function store(Request $request)
     {
-        if ($request->user()->cannot('MANAGE_SPACE_BOOKING_REPORT', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('MANAGE_SPACE_BOOKING_REPORT'));
+        if ($request->user()->cannot('export-space-booking-report', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('export-space-booking-report'));
         }
         $data = session('data');
         $rate = ExchangeRate::where('currencyCode', 'USD')->first()->SELLING;

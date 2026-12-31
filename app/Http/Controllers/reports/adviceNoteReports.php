@@ -19,9 +19,9 @@ class adviceNoteReports extends Controller
     }
     public function index(Request $request)
     {
-        if($request->user()->cannot('VIEW_ADVICE_NOTE_REPORT_SUBMENU',Role::class))
+        if($request->user()->cannot('view-advice-note-report-submenu',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('VIEW_ADVICE_NOTE_REPORT_SUBMENU'));
+            return back()->with('fail',$this->permissionDeniedMessage('view-advice-note-report-submenu'));
         }
         //
         if($request->exhibition_year)

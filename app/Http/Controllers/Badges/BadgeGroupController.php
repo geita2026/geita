@@ -21,9 +21,9 @@ class BadgeGroupController extends Controller
     }
     public function index(Request $request)
     {
-        if($request->user()->cannot('VIEW_BADGE_GROUP_SUBMENU',Role::class))
+        if($request->user()->cannot('view-badge-group-submenu',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('VIEW_BADGE_GROUP_SUBMENU'));
+            return back()->with('fail',$this->permissionDeniedMessage('view-badge-group-submenu'));
         }
 
         $badge_groups=BadgeGroup::get();
@@ -38,9 +38,9 @@ class BadgeGroupController extends Controller
      */
     public function store(Request $request)
     {
-        if($request->user()->cannot('CREATE_BADGE_GROUP',Role::class))
+        if($request->user()->cannot('create-badge-group',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('CREATE_BADGE_GROUP'));
+            return back()->with('fail',$this->permissionDeniedMessage('create-badge-group'));
         }
         //
 
@@ -67,9 +67,9 @@ class BadgeGroupController extends Controller
      */
     public function update(Request $request, $id)
     {
-        if($request->user()->cannot('UPDATE_BADGE_GROUP',Role::class))
+        if($request->user()->cannot('update-badge-group',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('UPDATE_BADGE_GROUP'));
+            return back()->with('fail',$this->permissionDeniedMessage('update-badge-group'));
         }
 
         try {
@@ -94,9 +94,9 @@ class BadgeGroupController extends Controller
      */
     public function destroy(Request $request,$id)
     {
-        if($request->user()->cannot('DELETE_BADGE_GROUP',Role::class))
+        if($request->user()->cannot('delete-badge-group',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('DELETE_BADGE_GROUP'));
+            return back()->with('fail',$this->permissionDeniedMessage('delete-badge-group'));
         }
         try {
             $group=BadgeGroup::find($id);

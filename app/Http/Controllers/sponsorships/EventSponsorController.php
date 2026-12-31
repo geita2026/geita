@@ -21,9 +21,9 @@ class EventSponsorController extends Controller
     }
     public function index(Request $request)
     {
-        if($request->user()->cannot('VIEW_RECOGNIZED_SPONSOR_SUBMENU',Role::class))
+        if($request->user()->cannot('view-recognized-sponsor-submenu',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('VIEW_RECOGNIZED_SPONSOR_SUBMENU'));
+            return back()->with('fail',$this->permissionDeniedMessage('view-recognized-sponsor-submenu'));
         }
 
         $sponsors=EventSponsor::get();
@@ -38,9 +38,9 @@ class EventSponsorController extends Controller
      */
     public function store(Request $request)
     {
-        if($request->user()->cannot('VIEW_RECOGNIZED_SPONSOR_SUBMENU',Role::class))
+        if($request->user()->cannot('create-recognized-sponsor',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('VIEW_RECOGNIZED_SPONSOR_SUBMENU'));
+            return back()->with('fail',$this->permissionDeniedMessage('create-recognized-sponsor'));
         }
 
         $request->validate([
@@ -75,9 +75,9 @@ class EventSponsorController extends Controller
      */
     public function update(Request $request,$id)
     {
-        if($request->user()->cannot('VIEW_RECOGNIZED_SPONSOR_SUBMENU',Role::class))
+        if($request->user()->cannot('update-recognized-sponsor',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('VIEW_RECOGNIZED_SPONSOR_SUBMENU'));
+            return back()->with('fail',$this->permissionDeniedMessage('update-recognized-sponsor'));
         }
 
         $request->validate([
@@ -104,9 +104,9 @@ class EventSponsorController extends Controller
      */
     public function destroy(Request $request,$id)
     {
-        if($request->user()->cannot('DELETE_RECOGNIZED_SPONSOR',Role::class))
+        if($request->user()->cannot('delete-recognized-sponsor',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('DELETE_RECOGNIZED_SPONSOR'));
+            return back()->with('fail',$this->permissionDeniedMessage('delete-recognized-sponsor'));
         }
 
         try

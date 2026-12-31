@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Support\PermissionNames;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Foundation\Bus\DispatchesJobs;
 use Illuminate\Foundation\Validation\ValidatesRequests;
@@ -14,8 +13,6 @@ class Controller extends BaseController
 
     protected function permissionDeniedMessage(string $ability): string
     {
-        $permission = PermissionNames::canonical($ability);
-
-        return "You don't have permission to: {$permission}";
+        return "You don't have permission to: {$ability}";
     }
 }

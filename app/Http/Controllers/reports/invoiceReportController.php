@@ -32,8 +32,8 @@ class invoiceReportController extends Controller
     }
     public function index(Request $request)
     {
-        if ($request->user()->cannot('MANAGE_INVOICE_REPORTS', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('MANAGE_INVOICE_REPORTS'));
+        if ($request->user()->cannot('view-invoice-report-submenu', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('view-invoice-report-submenu'));
         }
 
         $events = events::orderBy('event_created_at', 'DESC')
@@ -85,6 +85,7 @@ class invoiceReportController extends Controller
 
     public function store(Request $request)
     {
+        $this->authorize('export-invoice-report');
         $data = session('invoiceData');
         $rate = ExchangeRate::where('currencyCode', 'USD')->first()->SELLING;
         $spreadsheet = new Spreadsheet();
@@ -187,8 +188,8 @@ class invoiceReportController extends Controller
 
     public function collectionReport(Request $request)
     {
-        if ($request->user()->cannot('MANAGE_COLLECTION_REPORTS', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('MANAGE_COLLECTION_REPORTS'));
+        if ($request->user()->cannot('view-collection-report-submenu', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('view-collection-report-submenu'));
         }
         $events = events::orderBy('event_status', 'DESC')
             ->orderBy('event_created_at', 'DESC')
@@ -210,6 +211,7 @@ class invoiceReportController extends Controller
 
     public function ExportCollectionReport(Request $request)
     {
+        $this->authorize('export-collection-report');
         $data = session('collectionData');
         $rate = ExchangeRate::where('currencyCode', 'USD')->first()->SELLING;
         $spreadsheet = new Spreadsheet();
@@ -306,6 +308,7 @@ class invoiceReportController extends Controller
 
     public function generalReport(Request $request)
     {
+        $this->authorize('view-general-report');
         try {
             $pavilions = pavilions::where('space_status', 'UNRESERVED')
                 ->leftJoin('booked_pavilions', 'pavilions.pavilionID', '=', 'booked_pavilions.pavilionID')

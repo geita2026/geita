@@ -26,9 +26,9 @@ class mySpaceController extends Controller
      */
     public function show(Request $request,$id)
     {
-        if($request->user()->cannot('VIEW_MY_SPACE',Role::class))
+        if($request->user()->cannot('view-my-space',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('VIEW_MY_SPACE'));
+            return back()->with('fail',$this->permissionDeniedMessage('view-my-space'));
         }
         //
         $specific=$request->space_name;

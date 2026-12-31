@@ -27,8 +27,8 @@ class additionaServiceController extends Controller
     }
     public function index(Request $request)
     {
-        if ($request->user()->cannot('VIEW_ADDITIONAL_SERVICE_SUBMENU', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('VIEW_ADDITIONAL_SERVICE_SUBMENU'));
+        if ($request->user()->cannot('view-additional-service-submenu', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('view-additional-service-submenu'));
         }
         $events = events::orderBy('event_start_date', 'DESC')->where('event_status', 1)->get();
         $services = additional_services::leftJoin('events', 'additional_services.service_event', '=', 'events.event_id')->get();
@@ -44,8 +44,8 @@ class additionaServiceController extends Controller
      */
     public function store(Request $request)
     {
-        if ($request->user()->cannot('CREATE_ADDITIONAL_SERVICE', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('CREATE_ADDITIONAL_SERVICE'));
+        if ($request->user()->cannot('create-additional-service', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('create-additional-service'));
         }
         $validator = Validator::make($request->all(), [
             'service_name' => 'required|string|max:255|unique:additional_services,serviceName',
@@ -109,8 +109,8 @@ class additionaServiceController extends Controller
      */
     public function update(Request $request, $id)
     {
-        if ($request->user()->cannot('UPDATE_ADDITIONAL_SERVICE', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('UPDATE_ADDITIONAL_SERVICE'));
+        if ($request->user()->cannot('update-additional-service', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('update-additional-service'));
         }
         $request->validate([
             'service_name' => 'required',
@@ -168,8 +168,8 @@ class additionaServiceController extends Controller
      */
     public function destroy(Request $request, $id)
     {
-        if ($request->user()->cannot('DELETE_ADDITIONAL_SERVICE', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('DELETE_ADDITIONAL_SERVICE'));
+        if ($request->user()->cannot('delete-additional-service', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('delete-additional-service'));
         }
         //
 

@@ -34,7 +34,7 @@
         </div>
         <div class=" row">
              {{--  boked vs Unbooked  --}}
-             @can('VIEW_ALL_INVOICE')
+             @can('view-all-invoice')
              <a href="{{ route('book-services.create') }}">
                  <div class="form-group col-xs-4 mt-20">
                      <button class=" btn bg-purple btn-block btn-float btn-float-lg" type="button" data-popup="tooltip" title="Click to book service">
@@ -48,7 +48,7 @@
 
 
               {{--  My space  --}}
-             @can('VIEW_PAID_INVOICE')
+             @can('view-paid-invoice')
              <a href="#">
                  <div class="form-group col-md-4 mt-20">
                      <button class=" btn bg-success btn-block btn-float btn-float-lg" type="button" data-popup="tooltip" title="Click to view Your space">
@@ -62,7 +62,7 @@
 
 
               {{--  Exhibitors  --}}
-             @can('VIEW_PENDING_INVOICE')
+             @can('view-pending-invoice')
              <a href="#">
                  <div class="form-group col-md-4 mt-20 shadow">
                      <button class=" btn bg-warning-800 btn-block btn-float btn-float-lg" type="button" data-popup="tooltip" title="Click to view Exhibitor">
@@ -73,7 +73,7 @@
               </a>
              @endcan
 
-             @can('VIEW_EXPIRED_INVOICE')
+             @can('view-expired-invoice')
              <a href="#">
                  <div class="form-group col-md-4 mt-20">
                      <button class=" btn bg-grey-300 btn-block btn-float btn-float-lg" type="button" data-popup="tooltip" title="Click to view Your space">

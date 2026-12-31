@@ -160,7 +160,7 @@
 @endphp
 
 @php
-    $registerFromCompanyList = request()->routeIs('companies.index') && Auth::user()->can('CREATE_COMPANY');
+    $registerFromCompanyList = request()->routeIs('companies.index') && Auth::user()->can('create-company');
     $requiresFirstCompany = $myCompanies == 0
         && !Auth::user()->myCompany
         && Auth::user()->account_type == 2

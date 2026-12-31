@@ -19,9 +19,9 @@ class eventSpaceController extends Controller
     }
     public function index(Request $request)
     {
-        if($request->user()->cannot('VIEW_EVENT_SPACE_SUBMENU',Role::class))
+        if($request->user()->cannot('view-event-space-submenu',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('VIEW_EVENT_SPACE_SUBMENU'));
+            return back()->with('fail',$this->permissionDeniedMessage('view-event-space-submenu'));
         }
         //
         $events=events::orderBy('event_start_date','ASC')->get()->where('event_status',1);

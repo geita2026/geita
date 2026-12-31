@@ -7,7 +7,7 @@
         </div>
         <div class="breadcrumb-line breadcrumb-line-comptwont">
             <ul class="breadcrumb">
-                <li><a href="{{ route('system_menus_level_two.index') }}"><i
+                <li><a href="{{ route('payments.index') }}"><i
                             class=" icon-menu10 position-left"></i>RECEIPTS</a></li>
                 <li class="active">View all customer payments</li>
             </ul>

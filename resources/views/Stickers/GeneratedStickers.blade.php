@@ -1,3 +1,4 @@
+@php $vatRate = \App\Models\setting\DefaultSettings::vatEnabled() ? \App\Models\setting\DefaultSettings::VAT_RATE : 0; @endphp
 <x-app-layout>
     <title>{{ env('APP_NAME') }} | Stickers</title>
     <!-- dashboard -->
@@ -24,7 +25,7 @@
             <div class=" panel-body table-responsive">
 
                 {{-- <div class=" row form-group col-md-12">
-                    @can('ALLOCATE_STICKERS')
+                    @can('allocate-stickers')
                         <div class="form-group col-md-6 text-right">
                             <a data-toggle="modal" data-target="#AddFreeStickers"
                                 class=" btn btn-default border-primary text-primary"> Free Sticker <i
@@ -41,16 +42,16 @@
                             <label>Select type of Sticker you have paid</label>
                             <select name="serviceId" class=" form-control" onchange="this.form.submit()">
                                 <option value="{{ $service->serviceId ?? '' }}"> {{ $service->serviceName ?? '' }} -
-                                    {{ number_format($service->serviceCost + $service->serviceCost * 0.18) }}
+                                    {{ number_format($service->serviceCost + $service->serviceCost * $vatRate) }}
                                     {{ $service->type_of_currency }}</option>
                                 @foreach ($services as $serv)
                                     <option value="{{ $serv->serviceID }}">{{ $serv->serviceName }} -
-                                        @php $serviceCost = intval($serv->serviceCost + $serv->serviceCost * 0.18) @endphp {{ number_format($serviceCost) }} {{ $serv->type_of_currency }}
+                                        @php $serviceCost = intval($serv->serviceCost + $serv->serviceCost * $vatRate) @endphp {{ number_format($serviceCost) }} {{ $serv->type_of_currency }}
                                     </option>
                                 @endforeach
                             </select>
                         </div>
-                        @can('ALLOCATE_BADGES')
+                        @can('allocate-badges')
                             <div class=" col-md-2">
                                 <br>
                                 <a data-toggle="modal" data-target="#stickerAllocation" class=" btn btn-primary">Provission
@@ -108,7 +109,7 @@
                             <select name="serviceId" class=" bootstrap-select form-control">
                                 @foreach ($services as $item)
                                     <option value="{{ $item->serviceID }}">
-                                        {{ $item->serviceName }} [ {{ number_format($item->serviceCost + 0.18 * $item->serviceCost, 2) }}
+                                        {{ $item->serviceName }} [ {{ number_format($item->serviceCost + $vatRate * $item->serviceCost, 2) }}
                                         {{ $item->type_of_currency }}]
                                     </option>
                                 @endforeach
@@ -164,7 +165,7 @@
                             <div class=" form-group col-md-12">
                                 <p class=" alert alert-warning">Ooops! Sory you haven't booked
                                     <b>{{ $service->serviceName ?? '' }}
-                                        [ @php echo intval($service->serviceCost + $service->serviceCost * 0.18) @endphp
+                                        [ @php echo intval($service->serviceCost + $service->serviceCost * $vatRate) @endphp
                                         {{ $service->type_of_currency }} ]</b> sticker, please
                                     <a href="{{ route('book-services.index') }}">Click here</a> to Book stickers</a>
                                     and pay
@@ -192,7 +193,7 @@
                                 <th colspan="6" class="table-header">
                                     <h4 class="text-uppercase text-center"><b
                                             class=" text-primary">{{ $companyName->companyName }}'S</b>
-                                        {{ $service->serviceName ?? '' }} STICKERS [ @php $cost=intval($service->serviceCost + ($service->serviceCost * 0.18)) @endphp
+                                        {{ $service->serviceName ?? '' }} STICKERS [ @php $cost=intval($service->serviceCost + ($service->serviceCost * $vatRate)) @endphp
                                         {{ number_format($cost) }}
                                         {{ $service->type_of_currency }} ]</h4>
                                 </th>
@@ -215,7 +216,7 @@
                                     <td>{{ $i }}</td>
                                     <td class=" text-uppercase"> {{ $item->plate_number }} </td>
                                     <td class="text-center">
-                                        {{ number_format($item->serviceCost + 0.18 * $item->serviceCost, 2) }}
+                                        {{ number_format($item->serviceCost + $vatRate * $item->serviceCost, 2) }}
                                         {{ $item->type_of_currency }}</td>
 
                                     <td class=" text-center"><b class="label label-block p-20"
@@ -243,7 +244,7 @@
                                                     @if ($item->sticker_status != 2)
                                                         @if (Auth::user()->account_type == 2 && $item->sticker_status == 1)
                                                         @else
-                                                            @can('UPDATE_STICKER')
+                                                            @can('update-sticker')
                                                                 <li>
                                                                     <a data-toggle="modal"
                                                                         data-target="#EditSticker{{ $item->sticker_id }}"
@@ -251,7 +252,7 @@
                                                                             class=" icon-pencil"></i></a>
                                                                 </li>
                                                             @endcan
-                                                            @can('DELETE_STICKER')
+                                                            @can('delete-sticker')
                                                                 <li>
                                                                     <a data-toggle="modal"
                                                                         data-target="#DeleteSticker{{ $item->sticker_id }}"
@@ -260,7 +261,7 @@
                                                                 </li>
                                                             @endcan
                                                         @endif
-                                                        @can('BLOCK_STICKERS')
+                                                        @can('block-stickers')
                                                             <li>
                                                                 <a data-toggle="modal"
                                                                     data-target="#Block{{ $item->sticker_id }}"

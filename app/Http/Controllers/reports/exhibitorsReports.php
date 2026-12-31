@@ -29,8 +29,8 @@ class exhibitorsReports extends Controller
     }
     public function index(Request $request)
     {
-        if ($request->user()->cannot('MANAGE_EXHIBITOR_REPORT', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('MANAGE_EXHIBITOR_REPORT'));
+        if ($request->user()->cannot('view-exhibitor-report-submenu', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('view-exhibitor-report-submenu'));
         }
 
         $events = events::orderBy('event_status', 'DESC')->orderBy('event_created_at', 'ASC')->get();
@@ -71,6 +71,7 @@ class exhibitorsReports extends Controller
 
     public function store(Request $request)
     {
+        $this->authorize('export-exhibitor-report');
         $data = session('exhibitorData');
         $spreadsheet = new Spreadsheet();
         $sheet = $spreadsheet->getActiveSheet();

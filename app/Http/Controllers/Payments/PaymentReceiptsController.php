@@ -26,8 +26,8 @@ class PaymentReceiptsController extends Controller
     public function index(Request $request)
     {
         try {
-            if ($request->user()->cannot('MANAGE_PAYMENT', Role::class)) {
-                return back()->with('fail', $this->permissionDeniedMessage('MANAGE_PAYMENT'));
+            if ($request->user()->cannot('view-payment-submenu', Role::class)) {
+                return back()->with('fail', $this->permissionDeniedMessage('view-payment-submenu'));
             }
 
             if (Auth::user()->account_type == 1) {
@@ -76,8 +76,8 @@ class PaymentReceiptsController extends Controller
     public function create(Request $request)
     {
         try {
-            if ($request->user()->cannot('MANAGE_PAYMENT', Role::class)) {
-                return back()->with('fail', $this->permissionDeniedMessage('MANAGE_PAYMENT'));
+            if ($request->user()->cannot('view-payment-submenu', Role::class)) {
+                return back()->with('fail', $this->permissionDeniedMessage('view-payment-submenu'));
             }
             $search = $request->get('q');
             if (Auth::user()->account_type == 1) {
@@ -135,8 +135,8 @@ class PaymentReceiptsController extends Controller
      */
     public function update(Request $request, $id)
     {
-        if ($request->user()->cannot('UPDATE_PAYMENT', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('UPDATE_PAYMENT'));
+        if ($request->user()->cannot('update-payment', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('update-payment'));
         }
         try {
 
@@ -201,8 +201,8 @@ class PaymentReceiptsController extends Controller
     {
 
         try {
-            if ($request->user()->cannot('MANAGE_PAYMENT', Role::class)) {
-                return back()->with('fail', $this->permissionDeniedMessage('MANAGE_PAYMENT'));
+            if ($request->user()->cannot('view-payment', Role::class)) {
+                return back()->with('fail', $this->permissionDeniedMessage('view-payment'));
             }
 
             $data=PaymentDetails::leftJoin('advice_notes','payment_details.referenceId','=','advice_notes.advice_note_id')
@@ -261,8 +261,8 @@ class PaymentReceiptsController extends Controller
     {
 
         try {
-            if ($request->user()->cannot('MANAGE_PAYMENT', Role::class)) {
-                return back()->with('fail', $this->permissionDeniedMessage('MANAGE_PAYMENT'));
+            if ($request->user()->cannot('view-payment', Role::class)) {
+                return back()->with('fail', $this->permissionDeniedMessage('view-payment'));
             }
             $payments = PaymentDetails::orderBy('payment_made_on', 'DESC')
                 ->leftJoin('advice_notes', 'payment_details.referenceId', '=', 'advice_notes.advice_note_id')

@@ -28,9 +28,9 @@ class bulkSmsController extends Controller
     }
     public function index(Request $request)
     {
-        if($request->user()->cannot('VIEW_BULK_SMS_SUBMENU',Role::class))
+        if($request->user()->cannot('view-bulk-sms-submenu',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('VIEW_BULK_SMS_SUBMENU'));
+            return back()->with('fail',$this->permissionDeniedMessage('view-bulk-sms-submenu'));
         }
 
         $draft_messages=BulkSms::where('sms_status',0)->get(); //return draft messages
@@ -50,9 +50,9 @@ class bulkSmsController extends Controller
      */
     public function store(Request $request)
     {
-        if($request->user()->cannot('CREATE_BULK_SMS',Role::class))
+        if($request->user()->cannot('create-bulk-sms',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('CREATE_BULK_SMS'));
+            return back()->with('fail',$this->permissionDeniedMessage('create-bulk-sms'));
         }
         try {
         $sms_content=$request->sms_body;
@@ -142,9 +142,9 @@ class bulkSmsController extends Controller
      */
     public function update(Request $request, $id)
     {
-        if($request->user()->cannot('UPDATE_BULK_SMS',Role::class))
+        if($request->user()->cannot('update-bulk-sms',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('UPDATE_BULK_SMS'));
+            return back()->with('fail',$this->permissionDeniedMessage('update-bulk-sms'));
         }
         $request->validate([
             'companyPhone'=>'required|starts_with:255|digits:12',
@@ -180,9 +180,9 @@ class bulkSmsController extends Controller
      */
     public function destroy(Request $request,$id)
     {
-        if($request->user()->cannot('DELETE_BULK_SMS',Role::class))
+        if($request->user()->cannot('delete-bulk-sms',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('DELETE_BULK_SMS'));
+            return back()->with('fail',$this->permissionDeniedMessage('delete-bulk-sms'));
         }
 
         try {

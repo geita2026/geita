@@ -176,7 +176,7 @@ Amount: $invoice->invoiceAmount $invoice->currency.";
                 'advice_note_status',
                 'event_name',
                 'event_descriptions',
-                'vat',
+                'vat', 'total_vat_amount',
                 'total_amount',
                 'currency',
                 'control_number'

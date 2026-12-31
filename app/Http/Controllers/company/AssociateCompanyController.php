@@ -28,8 +28,8 @@ class AssociateCompanyController extends Controller
     }
     public function index(Request $request)
     {
-        if ($request->user()->cannot('VIEW_ASSOCIATE_COMPANY_SUBMENU', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('VIEW_ASSOCIATE_COMPANY_SUBMENU'));
+        if ($request->user()->cannot('view-associate-company-submenu', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('view-associate-company-submenu'));
         }
         $associates = companies::where('associate_company', '!=', Null)->get();
         return view('company.associate_companies', [
@@ -49,8 +49,8 @@ class AssociateCompanyController extends Controller
      */
     public function edit(Request $request, $id)
     {
-        if ($request->user()->cannot('VIEW_ASSOCIATE_COMPANY_SUBMENU', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('VIEW_ASSOCIATE_COMPANY_SUBMENU'));
+        if ($request->user()->cannot('view-associate-company-submenu', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('view-associate-company-submenu'));
         }
         $sectors = sectors::orderBy('sectorName', 'ASC')
             ->get(['sectorID', 'sectorName']);
@@ -98,8 +98,8 @@ class AssociateCompanyController extends Controller
      */
     public function show(Request $request, $id)
     {
-        if ($request->user()->cannot('VIEW_ASSOCIATE_COMPANY_SUBMENU', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('VIEW_ASSOCIATE_COMPANY_SUBMENU'));
+        if ($request->user()->cannot('view-associate-company-submenu', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('view-associate-company-submenu'));
         }
 
         $sectors = sectors::orderBy('sectorName', 'ASC')->get(['sectorID', 'sectorName']);
@@ -158,8 +158,8 @@ class AssociateCompanyController extends Controller
     public function update(Request $request, $id)
     {
         try {
-            if ($request->user()->cannot('ALLOCATE_ASSOCIATE_COMPANY', Role::class)) {
-                return back()->with('fail', $this->permissionDeniedMessage('ALLOCATE_ASSOCIATE_COMPANY'));
+            if ($request->user()->cannot('allocate-associate-company', Role::class)) {
+                return back()->with('fail', $this->permissionDeniedMessage('allocate-associate-company'));
             }
 
             $validator = Validator::make($request->all(), [

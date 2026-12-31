@@ -134,7 +134,7 @@
                                                 <i class="icon-menu4"></i>
                                             </a>
                                             <ul class="dropdown-menu dropdown-menu-right">
-                                                @can('UPDATE_USER')
+                                                @can('update-user')
                                                     <li>
                                                         <a data-toggle="modal" data-target="#editUser{{ $item->id }}" class="text-primary">
                                                             <i class="icon-pencil7"></i> Edit Account
@@ -142,7 +142,7 @@
                                                     </li>
                                                 @endcan
 
-                                                @can('RESERT_PASSWORD')
+                                                @can('reset-password')
                                                     <li>
                                                         <a data-toggle="modal" data-target="#resetPassword{{ $item->user_uuid }}" class="text-primary">
                                                             <i class="icon-envelop2"></i> Reset Password
@@ -151,7 +151,7 @@
                                                 @endcan
 
                                                 @if ($item->account_type == 2 && $item->myCompany != null)
-                                                    @can('VIEW_COMPANIES')
+                                                    @can('update-company')
                                                         <li>
                                                             <a href="{{ route('companies.edit', ['company' => $item->myCompany]) }}" class="text-primary">
                                                                 <i class="icon-office"></i> View Company
@@ -160,7 +160,7 @@
                                                     @endcan
                                                 @endif
 
-                                                @can('DELETE_USER')
+                                                @can('delete-user')
                                                     <li class="divider"></li>
                                                     <li>
                                                         <a data-toggle="modal" data-target="#disableAccount{{ $item->user_uuid }}" class="text-warning">
@@ -205,7 +205,7 @@
     @foreach ($users as $item)
 
         {{-- ===== EDIT USER MODAL ===== --}}
-        @can('UPDATE_USER')
+        @can('update-user')
             <div id="editUser{{ $item->id }}" class="modal fade" aria-modal="true">
                 <div class="modal-dialog modal-lg">
                     <div class="modal-content">
@@ -301,7 +301,7 @@
         @endcan
 
         {{-- ===== RESET PASSWORD MODAL ===== --}}
-        @can('RESERT_PASSWORD')
+        @can('reset-password')
             <div id="resetPassword{{ $item->user_uuid }}" class="modal fade" aria-modal="true">
                 <div class="modal-dialog modal-md">
                     <div class="modal-content">
@@ -336,7 +336,7 @@
         @endcan
 
         {{-- ===== DISABLE ACCOUNT MODAL ===== --}}
-        @can('DELETE_USER')
+        @can('delete-user')
             <div id="disableAccount{{ $item->user_uuid }}" class="modal fade" aria-modal="true">
                 <div class="modal-dialog modal-md">
                     <div class="modal-content">

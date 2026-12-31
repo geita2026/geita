@@ -161,7 +161,7 @@
                                                         <i class="icon-menu4"></i>
                                                     </a>
                                                     <ul class="dropdown-menu dropdown-menu-right">
-                                                        @can('UPDATE_BOOTH', \Spatie\Permission\Models\Role::class)
+                                                        @can('update-booth', \Spatie\Permission\Models\Role::class)
                                                             <li><a href="{{ route('space-eligibility.edit', ['booths', $item->boothID]) }}">
                                                                 <i class="icon-users" aria-hidden="true"></i> Set booking eligibility
                                                             </a></li>

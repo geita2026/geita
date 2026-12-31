@@ -4,7 +4,6 @@ use App\Http\Controllers\APIs\IntergrationMappingController;
 use App\Http\Controllers\APIs\RegisterApiRequestController;
 use App\Http\Controllers\Auth\authController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\controls\permissionController;
 use App\Http\Controllers\users\bulckUploadController;
 use App\Http\Controllers\Catalogy\CatalogueSettingController;
 use App\Http\Controllers\company\templateController;
@@ -19,8 +18,6 @@ use App\Http\Controllers\Exhibition\VirtualServiceController;
 use App\Http\Controllers\ExhibitionProducts\ProductsController;
 use App\Http\Controllers\guideline\sacPolicyController;
 use App\Http\Controllers\information\helpController;
-use App\Http\Controllers\LevelOneMenusController;
-use App\Http\Controllers\LevelTwoMenusController;
 use App\Http\Controllers\mails\sendPasswordController;
 use App\Http\Controllers\messaging\bulkSmsController;
 use App\Http\Controllers\messaging\messagingController;
@@ -65,10 +62,7 @@ Route::group(['middleware' => ['auth']], function() {
     Route::resource('messaging',messagingController::class);
     Route::resource('Exhibition-Events',eventController::class);
     Route::resource('event-spaces',eventSpaceController::class);
-    Route::resource('system_menus_level_one',LevelOneMenusController::class);
-    Route::resource('system_menus_level_two',LevelTwoMenusController::class);
     Route::resource('bulk_sms',bulkSmsController::class);
-    Route::get('fetch-permissions',[permissionController::class,'fetchPermissions'])->name('fetchPermissions');
     Route::resource('api_requests',RegisterApiRequestController::class);
     Route::resource('api_logs',ApiLogsController::class);
     

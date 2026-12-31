@@ -22,9 +22,9 @@ class IntergrationMappingController extends Controller
     }
     public function index(Request $request)
     {
-        if($request->user()->cannot('VIEW_INTERGRATION_MAPPING_SUBMENU',Role::class))
+        if($request->user()->cannot('view-integration-mapping-submenu',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('VIEW_INTERGRATION_MAPPING_SUBMENU'));
+            return back()->with('fail',$this->permissionDeniedMessage('view-integration-mapping-submenu'));
         }
         $intergrationMapping=Intergration::get();
         return view('settings.IntergrationMapping',compact('intergrationMapping'));
@@ -39,9 +39,9 @@ class IntergrationMappingController extends Controller
      */
     public function store(Request $request)
     {
-        if($request->user()->cannot('CREATE_INTERGRATION_MAPPING',Role::class))
+        if($request->user()->cannot('create-integration-mapping',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('CREATE_INTERGRATION_MAPPING'));
+            return back()->with('fail',$this->permissionDeniedMessage('create-integration-mapping'));
         }
 
       try {

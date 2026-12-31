@@ -75,6 +75,7 @@
                                   <span class=" label label-danger label-block" title="Suspended Account"> Suspended</span>
                                 @endif
                                 </td>
+                            @can('reset-password')
                             <td class=" text-bold text-center" data-toggle="modal" data-target="#ResertPassword{{ $item->user_uuid }}"><b class="btn btn-default text-primary">View</b></td>
 
 
@@ -108,7 +109,9 @@
                                         </div>
                                     </div>
                                 </div>
-                                {{-- ResertPassword --}}
+                            @else
+                                <td></td>
+                            @endcan
                            </tr>
                            @php
                                $i++;

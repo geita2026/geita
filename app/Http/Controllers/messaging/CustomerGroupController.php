@@ -20,9 +20,9 @@ class CustomerGroupController extends Controller
     }
     public function index(Request $request)
     {
-        if($request->user()->cannot('VIEW_CUSTOMER_GROUP_SUBMENU',Role::class))
+        if($request->user()->cannot('view-customer-group-submenu',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('VIEW_CUSTOMER_GROUP_SUBMENU'));
+            return back()->with('fail',$this->permissionDeniedMessage('view-customer-group-submenu'));
         }
 
         //
@@ -38,9 +38,9 @@ class CustomerGroupController extends Controller
      */
     public function store(Request $request)
     {
-        if($request->user()->cannot('CREATE_CUSTOMER_GROUP',Role::class))
+        if($request->user()->cannot('create-customer-group',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('CREATE_CUSTOMER_GROUP'));
+            return back()->with('fail',$this->permissionDeniedMessage('create-customer-group'));
         }
         try {
             $request->validate([
@@ -68,9 +68,9 @@ class CustomerGroupController extends Controller
      */
     public function update(Request $request, $id)
     {
-        if($request->user()->cannot('UPDATE_CUSTOMER_GROUP',Role::class))
+        if($request->user()->cannot('update-customer-group',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('UPDATE_CUSTOMER_GROUP'));
+            return back()->with('fail',$this->permissionDeniedMessage('update-customer-group'));
         }
 
         try {
@@ -94,9 +94,9 @@ class CustomerGroupController extends Controller
      */
     public function destroy(Request $request,$id)
     {
-        if($request->user()->cannot('DELETE_CUSTOMER_GROUP',Role::class))
+        if($request->user()->cannot('delete-customer-group',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('DELETE_CUSTOMER_GROUP'));
+            return back()->with('fail',$this->permissionDeniedMessage('delete-customer-group'));
         }
 
         try {

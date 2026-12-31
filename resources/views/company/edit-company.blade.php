@@ -39,27 +39,27 @@
 
                                     <ul class="dropdown-menu dropdown-menu-right">
 
-                                        @can('VIEW_COMPANY_USER')
+                                        @can('view-company-user-submenu')
                                             <li>
                                                 <a href="{{ route('company_users.show', ['company_user' => $item->companyID]) }}"
                                                     class=" text-primary"><i class=" icon-users4"></i> Company Users
                                                 </a>
                                             </li>
                                         @endcan
-                                        @can('CREATE_COMPANY')
+                                        @can('view-associate-company-submenu')
                                         <li>
                                             <a href="{{ route('associate_companies.show', ['associate_company' => $item->companyID]) }}"
                                                 class=" text-primary">Associate Members<i class=" icon-plus2"></i></a>
                                         </li>
                                         @endcan
-                                        @can('MAKE_AS_EXHIBITOR')
+                                        @can('make-as-exhibitor')
                                         <li>
                                             <a href="{{ route('company_profiles.edit', ['company_profile' => $item->companyID]) }}"
                                                 class=" text-primary">Make Exhibitor<i class=" icon-markup"></i></a>
                                         </li>
                                         @endcan
 
-                                        @can('VIEW_COMPANY_PAYMENTS')
+                                        @can('view-payment')
                                             <li>
                                                 <a href="{{ route('payments.edit', ['payment' => $item->companyID]) }}"
                                                     class=" text-primary"><i class=" icon-coin-dollar"></i> Company Payments
@@ -67,7 +67,7 @@
                                             </li>
                                         @endcan
 
-                                        @can('DELETE_COMPANIES')
+                                        @can('delete-company')
                                             <li>
                                                 <a class=" text-danger" title="Delete Company" data-toggle="modal"
                                                     data-target="#delete_company"><i class=" icon-bin2"></i> Suspend Company

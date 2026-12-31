@@ -7,7 +7,7 @@
         </div>
         <div class="breadcrumb-line breadcrumb-line-component">
             <ul class="breadcrumb">
-                <li><a href="{{ route('permissions.index') }}"><i class="icon-home2 position-left"></i> PERMISSIONS</a>
+                <li><a href="{{ route('vistors.index') }}"><i class="icon-home2 position-left"></i> Visitors</a>
                 </li>
                 <li class="active">View All Permissions</li>
             </ul>
@@ -141,7 +141,6 @@
                             <th class=" text-center text-bold">Region</th>
                             <th class=" text-center text-bold">PAGE VISTED</th>
                             <th class=" text-center text-bold">DATE OF VISTATIONS</th>
-                            <th class=" text-center text-bold">ACTIONS</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -157,52 +156,6 @@
                                 <td><a href="{{ $item->page_visted }}" target="_tab">page visited
                                         <i class=" icon-link"></i></a></td>
                                 <td>{{ date('d-m-Y h:i:s', strtotime($item->visted_on)) }}</td>
-                                <td class="text-center">
-                                    <ul class="icons-list">
-                                        <li class="dropdown">
-                                            <a href="#" class="dropdown-toggle" data-toggle="dropdown">
-                                                <i class="icon-menu4"></i>
-                                            </a>
-                                            <ul class="dropdown-menu dropdown-menu-right">
-                                                <li>
-                                                    <a href="" data-toggle="modal"
-                                                        data-target="#delete_permission{{ $item->vistor_id }}"
-                                                        class="text-danger"> Delete Permission <i
-                                                            class=" icon-bin"></i></a>
-                                                </li>
-                                            </ul>
-                                        </li>
-                                    </ul>
-                                </td>
-
-                                {{-- delete modal --}}
-                                <div id="delete_permission{{ $item->vistor_id }}" class="modal fade" aria-modal="true">
-                                    <div class="modal-dialog modal-md">
-                                        <div class="modal-content">
-                                            <div class="modal-header bg-danger">
-                                                <button type="button" class="close"
-                                                    data-dismiss="modal">&times;</button>
-                                                <h5 class="modal-title">Are you sure you whant to
-                                                    delete this data ?</h5>
-                                            </div>
-                                            <div class="modal-body">
-                                                <form
-                                                    action="{{ route('permissions.destroy', ['permission' => $item->vistor_id]) }}"
-                                                    method="POST">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <div class=" text-right">
-                                                        <button type="button" data-dismiss="modal"
-                                                            class=" btn btn-secondary">Close</button>
-                                                        <button type="submit" class="btn btn-danger ml-20">Yes,
-                                                            Delete</button>
-                                                    </div>
-                                                </form>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
                             </tr>
                             @php
                                 $i++;

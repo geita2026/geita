@@ -73,7 +73,7 @@ class ValidationApiController extends Controller
                 $sticker = CarSticker::leftJoin('companies', 'car_stickers.company_id', '=', 'companies.companyID')
                     ->leftJoin('additional_services', 'car_stickers.reference_sticker', '=', 'additional_services.serviceID')
                     ->where('event_id', $eventId)->where('sticker_id', $id)->first();
-                $cost = number_format($sticker->serviceCost + (0.18 * $sticker->serviceCost));
+                $cost = number_format($sticker->serviceCost + \App\Models\setting\DefaultSettings::vatAmount($sticker->serviceCost, \App\Models\setting\DefaultSettings::vatEnabled()));
                 $countType = 3; //CARS
                 $this->groundCount($countType);
                 return response()->json([

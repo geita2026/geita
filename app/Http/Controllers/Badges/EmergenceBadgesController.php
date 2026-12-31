@@ -20,8 +20,8 @@ class EmergenceBadgesController extends Controller
 
     public function index(Request $request)
     {
-        if ($request->user()->cannot('VIEW_BADGES_LIST', Role::class)) {
-            return back()->with('fail', $this->permissionDeniedMessage('VIEW_BADGES_LIST'));
+        if ($request->user()->cannot('view-emergency-badge-submenu', Role::class)) {
+            return back()->with('fail', $this->permissionDeniedMessage('view-emergency-badge-submenu'));
         }
       
                 $companies = EmergenceBadge::where('eventCode', $this->eventCode)->get();
@@ -47,6 +47,7 @@ class EmergenceBadgesController extends Controller
      */
     public function store(Request $request)
     {
+        $this->authorize('create-emergency-badge');
        try {
         EmergenceBadge::create([
             'companyId'=>Str::uuid(),
@@ -70,6 +71,7 @@ class EmergenceBadgesController extends Controller
      */
     public function show($id)
     {
+        $this->authorize('print-emergency-badge');
         $badges=EmergenceBadge::where('companyId',$id)->get();
         $pdf=PDF::loadView('Badges.EmegencyBadges.PrintableBadges',compact('badges'))->setPaper('A4','portrait');
         $pdf->render();
@@ -96,6 +98,7 @@ class EmergenceBadgesController extends Controller
      */
     public function update(Request $request, $id)
     {
+        $this->authorize('update-emergency-badge');
         try {
             EmergenceBadge::find($id)->update([
                 'companyName'=>$request->companyName,

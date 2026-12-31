@@ -27,9 +27,9 @@ class reportController extends Controller
     }
     public function index(Request $request)
     {
-        if($request->user()->cannot('VIEW_ALL_REPORT',Role::class))
+        if($request->user()->cannot('view-all-report',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('VIEW_ALL_REPORT'));
+            return back()->with('fail',$this->permissionDeniedMessage('view-all-report'));
         }
         //
         $companies=companies::get('companyID')->count();//count number of companies

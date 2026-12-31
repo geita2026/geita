@@ -33,9 +33,9 @@ class bulckUploadController extends Controller
      */
     public function store(Request $request)
     {
-        if($request->user()->cannot('CREATE_USER',User::class))
+        if($request->user()->cannot('create-user',User::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('CREATE_USER'));
+            return back()->with('fail',$this->permissionDeniedMessage('create-user'));
         }
 
         $request->validate([

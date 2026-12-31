@@ -17,9 +17,9 @@ class invoiceController extends Controller
      */
     public function index(Request $request)
     {
-        if($request->user()->cannot('VIEW_ANY_INVOICE',Role::class))
+        if($request->user()->cannot('view-any-invoice',Role::class))
         {
-            return back()->with('fail',$this->permissionDeniedMessage('VIEW_ANY_INVOICE'));
+            return back()->with('fail',$this->permissionDeniedMessage('view-any-invoice'));
         }
         //
         return view('invoice.invoices');
